@@ -116,7 +116,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 /* ── navigation ── */
-const VALID_PAGES = new Set(['home', 'poem-teen', 'poem-lahyaa', 'poem-qadiya']);
+const VALID_PAGES = new Set(['home', 'poem-teen', 'poem-lahyaa', 'poem-qadiya', 'poem-sejn']);
 let navigationTimer = null;
 
 // Let the SPA restore the exact scroll position stored on each history entry.
@@ -345,7 +345,7 @@ function initReveals() {
   }, { threshold: .08, rootMargin: '0px 0px -20px 0px' });
   els.forEach(el => io.observe(el));
 
-  ['sig-teen','sig-lahyaa','sig-qadiya'].forEach(id => {
+  ['sig-teen','sig-lahyaa','sig-qadiya','sig-sejn'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     el.classList.remove('on');

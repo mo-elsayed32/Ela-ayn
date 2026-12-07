@@ -11,7 +11,7 @@ html {scroll-behavior:smooth}
 .journey-invite{position:absolute;left:50%;bottom:35px;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:12px;color:var(--text2);font-size:11px;letter-spacing:.12em;z-index:5;opacity:var(--question-detail-opacity,1)}
 .journey-invite i{height:36px;width:1px;background:linear-gradient(var(--gold),transparent)}
 .hero-sequence-pending .journey-invite,.hero-choreography .journey-invite{visibility:hidden}
-.station-journey{height:460svh;position:relative;isolation:isolate;background:#0d0b09;color:#ede8de}
+.station-journey{height:calc(var(--station-count,3)*153.333svh);position:relative;isolation:isolate;background:#0d0b09;color:#ede8de}
 .station-stage{height:100svh;position:sticky;top:0;overflow:clip;background:#0d0b09}
 .station-wash{position:absolute;inset:0;overflow:hidden}
 .station-wash>div{position:absolute;inset:-70px;opacity:0;background-size:cover;background-position:center;filter:blur(55px) brightness(.39) saturate(.8);will-change:opacity,transform}
@@ -53,7 +53,7 @@ html {scroll-behavior:smooth}
  .question-journey .h-snap-sub{margin-top:12px}
  .journey-invite{bottom:20px;font-size:10px;gap:7px}
  .journey-invite i{height:20px}
- .station-journey{height:430svh}
+ .station-journey{height:calc(var(--station-count,3)*143.333svh)}
  .station-heading{top:87px;left:24px;right:24px}
  .station-heading span:last-child{display:none}
  .station-art{height:75svh;width:95vw;left:-15vw;top:2svh;opacity:.86;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 76%,transparent),linear-gradient(0deg,transparent,#000 35%,#000 76%,transparent)}

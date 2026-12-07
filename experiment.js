@@ -8,6 +8,9 @@
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
  let ticking=false,staticMode=false;
+ // Journey geometry scales with the number of stations instead of assuming three.
+ const spanUnits=.5+(stations.length-1)*1.3;
+ journey.style.setProperty('--station-count',String(stations.length));
  const readingButton=document.querySelector('.reading-mode');
  readingButton.addEventListener('click',()=>{
   const current=Math.max(0,stations.findIndex(s=>s.getAttribute('aria-hidden')==='false'));
@@ -19,7 +22,7 @@
  });
  function metrics(){return {vh:innerHeight,span:Math.max(1,journey.offsetHeight-innerHeight),top:journey.getBoundingClientRect().top+scrollY}}
  // Hold each station long enough to read, then traverse the space between paintings.
- function position(t){const x=clamp(t)*3.1;return x<.5?0:x<1.3?smooth((x-.5)/.8):x<1.8?1:x<2.6?1+smooth((x-1.8)/.8):2}
+ function position(t){const x=clamp(t)*spanUnits;let acc=.5,i=0;while(i<stations.length-1&&x>=acc+.8){acc+=1.3;i++}if(i>=stations.length-1)return stations.length-1;return x<=acc?i:i+smooth((x-acc)/.8)}
  function render(){
   ticking=false;
   if(!home.classList.contains('active'))return;
@@ -80,7 +83,7 @@
  const dialog=document.getElementById('env-screen');
  const syncDialog=()=>{dialog.inert=dialog.getAttribute('aria-hidden')==='true'};
  new MutationObserver(syncDialog).observe(dialog,{attributes:true,attributeFilter:['aria-hidden']});syncDialog();
- const targets=[.08,.5,.91];
+ const targets=stations.map((_,i)=>(.25+i*1.3)/spanUnits);
  stops.forEach((b,i)=>b.addEventListener('click',()=>{const m=metrics();scrollTo({top:m.top+m.span*targets[i],behavior:reduce.matches?'instant':'smooth'})}));
  document.querySelector('.journey-invite').addEventListener('click',e=>{e.preventDefault();const m=metrics();scrollTo({top:m.top,behavior:reduce.matches?'instant':'smooth'})});
  render();
