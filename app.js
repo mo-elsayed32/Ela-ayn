@@ -58,6 +58,11 @@ const lbox = document.getElementById('h-ltrs');
 
 // Rasterize one decorative glyph before breaking it into dust. No reflowing
 // letter spans, and no fixed lifetime that cuts off a still-visible animation.
+// The dissolve starts at the alpha the glyph already has: the letter is
+// replaced by its own dust in the same frame, so a boost, a floor, or particles
+// wider than the sample grid all read as an opacity step on the first frame.
+// One particle per sampled pixel, at the sample size, makes frame 0 identical
+// to the letter; from there the alpha only falls, as the particles move.
 function dustFloatingLetter(el) {
   if (!el.isConnected) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
@@ -68,21 +73,21 @@ function dustFloatingLetter(el) {
   const sx=source.getContext('2d');sx.scale(scale,scale);sx.font=cs.font;sx.fillStyle=cs.color;
   sx.textAlign='center';sx.textBaseline='middle';const matrix=new DOMMatrix(cs.transform);sx.translate(r.width/2,r.height/2);sx.rotate(Math.atan2(matrix.b,matrix.a));sx.fillText(el.textContent,0,0);
   const pixels=sx.getImageData(0,0,source.width,source.height).data, dust=[];
-  for(let y=0;y<source.height;y+=3)for(let x=0;x<source.width;x+=3){
+  for(let y=0;y<source.height;y+=2)for(let x=0;x<source.width;x+=2){
     const a=pixels[(y*source.width+x)*4+3];if(a<25)continue;
-    dust.push({x:x/scale,y:y/scale,a:a/255,dx:8+Math.random()*36,dy:-12-Math.random()*48,delay:(x/source.width)*.14+Math.random()*.04});
+    dust.push({x:x/scale,y:y/scale,a:a/255,dx:8+Math.random()*36,dy:-12-Math.random()*48,delay:(x/source.width)*.35+Math.random()*.08});
   }
   const canvas=document.createElement('canvas');canvas.className='floating-dust';
   canvas.width=Math.ceil((r.width+100)*scale);canvas.height=Math.ceil((r.height+130)*scale);
   canvas.style.cssText=`position:absolute;left:${r.left-box.left-40}px;top:${r.top-box.top-90}px;width:${r.width+100}px;height:${r.height+130}px;pointer-events:none;`;
   lbox.appendChild(canvas);const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
-  const opacity=+cs.opacity,start=performance.now();
+  const color=cs.color,opacity=+cs.opacity,start=performance.now(),life=1.9; /* the letter's own alpha, unchanged: read the style before el.remove(), because a detached element's computed style is empty and once made the dust black on the dark page */
   const duration=parseFloat(cs.animationDuration)||18,velocityY=-1.15*innerHeight/duration;
   el.remove();
   function frame(now){
-    const t=(now-start)/1000;canvas.style.transform=`translateY(${velocityY*t}px)`;ctx.clearRect(0,0,canvas.width/scale,canvas.height/scale);ctx.fillStyle=cs.color;
-    for(const q of dust){const v=Math.max(0,Math.min(1,(t-q.delay)/.8));ctx.globalAlpha=q.a*opacity*(1-v);ctx.fillRect(q.x+40+q.dx*v,q.y+90+q.dy*v,1.5*(1-v*.6),1.5*(1-v*.6));}
-    if(t<1.02 && canvas.isConnected)requestAnimationFrame(frame);else canvas.remove();
+    const t=(now-start)/1000;canvas.style.transform=`translateY(${velocityY*t}px)`;ctx.clearRect(0,0,canvas.width/scale,canvas.height/scale);ctx.fillStyle=color;
+    for(const q of dust){const v=Math.max(0,Math.min(1,(t-q.delay)/1.35));if(v>=1)continue;ctx.globalAlpha=q.a*opacity*(1-v);const s=1+v*1.4;ctx.fillRect(q.x+40+q.dx*v,q.y+90+q.dy*v,s,s);}
+    if(t<life && canvas.isConnected)requestAnimationFrame(frame);else canvas.remove();
   }
   frame(start);
 }
@@ -132,6 +137,14 @@ function pageFromHash() {
   return VALID_PAGES.has(candidate) ? candidate : 'home';
 }
 
+/* عنوان التبويب يتبع الصفحة: اسم النص في صفحات النصوص، وعنوان المشروع في الرئيسية. */
+function setPageTitle(page) {
+  if (page === 'home') { document.title = 'إلى أين؟'; return; }
+  const t = document.querySelector('#page-' + page + ' .pc-title');
+  const name = t ? (t.innerText || t.textContent).replace(/\s+/g, ' ').trim() : '';
+  document.title = name ? name + ' | إلى أين؟' : 'إلى أين؟';
+}
+
 function goTo(page, options = {}) {
   if (page !== 'home' && typeof finishHeroEntrance === 'function') finishHeroEntrance();
   if (!VALID_PAGES.has(page)) return;
@@ -148,6 +161,9 @@ function goTo(page, options = {}) {
   }
 
   const current = document.querySelector('.page.active');
+  // تذكّر عنصر التركيز الحالي قبل الخروج: لو كان جوّه صفحة هتتخفّى،
+  // التركيز ونقطة بداية الـ Tab هيبقوا مدفونين معاها بعد التنقّل.
+  const prevFocus = document.activeElement;
   // Returning during the outgoing transition must cancel its pending activation.
   const canceledNavigation = navigationTimer !== null;
   if (canceledNavigation) {
@@ -162,6 +178,7 @@ function goTo(page, options = {}) {
       current.style.opacity = '1';
     }
     setNav(page);
+    setPageTitle(page);
     if(page==='home' && snapCycleStarted)startSnapCycle();
     if (Number.isFinite(restoreScrollY)) window.scrollTo({ top: restoreScrollY, behavior: 'instant' });
     return;
@@ -216,6 +233,14 @@ function goTo(page, options = {}) {
       window.scrollTo({ top: destinationY, behavior: 'instant' });
     }));
     setNav(page);
+    setPageTitle(page);
+    // لو التركيز كان جوّه الصفحة اللي خرجنا منها، انقله لحاوية الصفحة الجديدة
+    // (tabindex=-1 موجود) عشان أول Tab بعد التنقّل يبدأ من قمتها بدل ما يضيع
+    // في عنصر مخفي. التركيز البرمجي مش بيبيّن إطار focus-visible، فمفيش
+    // أثر بصري على مستخدمي الماوس. التحميل الأول (focus على body) مش بيتأثر.
+    if (prevFocus && prevFocus !== document.body && prevFocus.closest('.page')) {
+      target.focus({ preventScroll: true });
+    }
     if(page==='home' && snapCycleStarted)startSnapCycle();
     if (progBar) progBar.style.width = '0';
     setTimeout(() => {
@@ -265,6 +290,17 @@ document.querySelector('.skip-link').addEventListener('click', (e) => {
   target.focus({ preventScroll: true });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+});
+
+/* تبديل القراءة المتصلة داخل صفحات النصوص: يُظهر كل المقاطع فورًا ويوقف
+   انتظار كشف التمرير. إعادة الزر ترجع الإيقاع التأملي الحالي. */
+document.querySelectorAll('.poem-reading-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const page = btn.closest('.page');
+    const on = page.classList.toggle('continuous-reading');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'قراءة تأملية' : 'قراءة متصلة';
+  });
 });
 
 /* ── nav ── */

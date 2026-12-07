@@ -308,3 +308,16 @@ html {scroll-behavior:smooth}
 [data-theme="light"] .n-logo-dark{display:none}
 [data-theme="light"] .n-logo-light{display:block}
 @media(max-width:699px){.n-logo{gap:6px}.n-logo-art{width:30px;height:30px}}
+
+/* قراءة الشعر على الموبايل: الخط العربي (أميري) يحتاج حجمًا أكبر من اللاتيني عشان يتقرأ براحة.
+   القياس: كان 16.8px على الشاشات الضيقة. */
+@media (max-width:480px) {
+  .line { font-size:1.2rem; line-height:2.05; }
+  .line.big { font-size:1.35rem; }
+}
+
+/* غلاف النص على الموبايل: سطر «نص — محمد السيد» و«إلى أين؟» كانوا 10-11px، أصغر من حد القراءة المريح (12px). */
+@media (max-width:480px) {
+  .pc-tag { font-size:.75rem; }
+  .pc-year, .pc-author { font-size:.75rem; }
+}
