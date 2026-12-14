@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mo-elsayed32.github.io/Ela-ayn/sitemap.xml
