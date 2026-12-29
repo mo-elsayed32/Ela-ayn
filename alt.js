@@ -41,16 +41,20 @@
   var searchEl = document.getElementById('mood-search');
   var activeMood = null;
 
-  /* كارت القصيدة: بيت منها يشدّ الزائر، ولوحتها خلفية بشفافية محسوبة */
-  function poemCard(p) {
-    return '<article class="mood-card flash poem-line" style="--plate:url(' + p.plate + ');--pos:' + (p.pos || 'center 32%') + ';--size:' + (p.size || 'cover') + '">' +
-      '<span class="mc-diamond" aria-hidden="true"></span>' +
+  /* كروت الاكتشاف — لغة Editorial واحدة، وتكوين خاص لكل نص */
+  function poemCard(p, i) {
+    var v = 'v' + ((i % 4) + 1);
+    return '<article class="mood-card poem-line ' + v + '" style="--plate:url(' + p.plate + ');--pos:' + (p.pos || 'center 32%') + ';--size:' + (p.size || 'cover') + '">' +
+      '<div class="mc-kicker"><span>' + esc(p.station) + '</span><span class="mc-rule"></span><span>' + esc(p.moods.join(' / ')) + '</span></div>' +
       '<p class="mc-lines">' + p.verse.map(esc).join('<br>') + '</p>' +
-      '<a class="mc-attr" href="' + p.slug + '/">من «' + esc(p.title) + '» ←</a></article>';
+      '<div class="mc-foot"><a class="mc-attr" href="' + p.slug + '/">من «' + esc(p.title) + '»</a>' +
+      '<a class="mc-go" href="' + p.slug + '/" aria-label="اقرأ ' + esc(p.title) + '">←</a></div>' +
+      '<span class="mc-index" aria-hidden="true">' + esc(p.num) + '</span></article>';
   }
-  function flashCard(lines) {
-    return '<article class="mood-card flash"><span class="mc-diamond" aria-hidden="true"></span>' +
-      '<div class="mc-kind">ومضة من الطريق</div>' +
+  function flashCard(lines, i) {
+    var v = 'f' + ((i % 3) + 1);
+    return '<article class="mood-card flash ' + v + '">' +
+      '<div class="mc-kicker"><span>ومضة من الطريق</span><span class="mc-rule"></span></div>' +
       '<p class="mc-lines">' + lines.map(esc).join('<br>') + '</p></article>';
   }
 

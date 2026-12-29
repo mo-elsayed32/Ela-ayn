@@ -179,3 +179,75 @@ input, textarea { cursor: text !important; }
 [data-theme="light"] .mood-card.poem-line::after { opacity: .3; filter: saturate(.85) brightness(1.12); }
 .mood-card.poem-line .mc-lines { text-shadow: 0 2px 16px rgba(0,0,0,.9), 0 0 34px rgba(0,0,0,.55); }
 [data-theme="light"] .mood-card.poem-line .mc-lines { text-shadow: 0 1px 12px rgba(245,239,227,.95); }
+
+/* ── كروت الاكتشاف Editorial ──
+   شبكة مجلة: تنوع مدروس في العرض والمحاذاة، لغة واحدة داكنة/ذهبية */
+.mood-sec { max-width: 1020px; }
+.mood-results { grid-template-columns: repeat(12, 1fr); gap: 1.4rem; }
+.mood-card { grid-column: span 12; border-radius: 6px; text-align: right; }
+.mood-card::before { inset: 0; border: none; border-radius: 0; }
+.mood-card.poem-line { padding: 2.2rem 2.4rem 1.8rem; min-height: 300px; display: flex; flex-direction: column; }
+.mood-card.flash { padding: 2rem 2.2rem 1.7rem; display: flex; flex-direction: column; }
+.mc-kicker {
+  display: flex; align-items: center; gap: .9rem;
+  font-family: 'Tajawal', sans-serif; font-size: .68rem; letter-spacing: .22em; color: var(--gold);
+  margin-bottom: 1.4rem;
+}
+.mc-rule { flex: 1; height: 1px; background: linear-gradient(to left, rgba(212,175,55,.55), transparent); }
+.mood-card .mc-lines {
+  font-family: 'Amiri', serif; color: var(--text); border: none; padding: 0; margin: 0;
+  line-height: 2.05; flex: 1;
+}
+.mood-card.poem-line .mc-lines { font-size: clamp(1.5rem, 3.4vw, 2.15rem); }
+.mood-card.flash .mc-lines { font-size: clamp(1.2rem, 2.6vw, 1.5rem); color: var(--text2); }
+.mc-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid rgba(184,157,106,.22);
+}
+.mc-attr { font-family: 'Amiri', serif; font-size: 1.05rem; color: var(--gold); text-decoration: none; }
+.mc-attr:hover { text-decoration: underline; }
+.mc-go {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(212,175,55,.5); color: var(--gold); text-decoration: none; font-size: 1.1rem;
+  transition: background .25s, color .25s, transform .25s;
+}
+.mc-go:hover { background: var(--gold); color: var(--bg); transform: translateX(-3px); }
+.mc-index {
+  position: absolute; inset-inline-end: 1.2rem; top: .4rem; z-index: 0;
+  font-family: 'Amiri', serif; font-size: 4.6rem; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(212,175,55,.28); pointer-events: none;
+}
+/* تنوع التكوينات */
+.mood-card.v1 { grid-column: span 12; min-height: 360px; }
+.mood-card.v1 .mc-lines { max-width: 62%; }
+.mood-card.v2 { grid-column: 1 / span 7; }
+.mood-card.v3 { grid-column: 6 / span 7; text-align: left; }
+.mood-card.v3 .mc-kicker { flex-direction: row-reverse; }
+.mood-card.v3 .mc-rule { background: linear-gradient(to right, rgba(212,175,55,.55), transparent); }
+.mood-card.v3 .mc-index { inset-inline-end: auto; inset-inline-start: 1.2rem; }
+.mood-card.v4 { grid-column: 3 / span 8; text-align: center; }
+.mood-card.v4 .mc-kicker { justify-content: center; }
+.mood-card.v4 .mc-rule { display: none; }
+.mood-card.f1 { grid-column: 2 / span 6; }
+.mood-card.f2 { grid-column: 7 / span 6; }
+.mood-card.f3 { grid-column: 4 / span 6; text-align: center; }
+.mood-card.f3 .mc-kicker { justify-content: center; }
+.mood-card.f3 .mc-rule { display: none; }
+.mood-card.poem-line::after { transition: opacity .45s ease, transform .8s ease; }
+.mood-card.poem-line:hover::after { opacity: .52; transform: scale(1.03); }
+[data-theme="light"] .mood-card.poem-line:hover::after { opacity: .38; }
+@media (max-width: 760px) {
+  .mood-results { gap: 1.1rem; }
+  .mood-card.v1, .mood-card.v2, .mood-card.v3, .mood-card.v4,
+  .mood-card.f1, .mood-card.f2, .mood-card.f3 { grid-column: span 12; }
+  .mood-card.v1 { min-height: 320px; }
+  .mood-card.v1 .mc-lines { max-width: 100%; }
+  .mood-card.v3, .mood-card.f2 { margin-inline-start: 7%; }
+  .mood-card.v2, .mood-card.f1 { margin-inline-end: 7%; }
+  .mood-card.poem-line, .mood-card.flash { padding: 1.7rem 1.5rem 1.4rem; min-height: 0; }
+  .mc-index { font-size: 3.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mood-card.poem-line::after, .mc-go { transition: none; }
+  .mood-card.poem-line:hover::after { transform: none; }
+}
