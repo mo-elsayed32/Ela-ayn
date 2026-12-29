@@ -171,7 +171,7 @@ input, textarea { cursor: text !important; }
 }
 .mood-card.poem-line::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background-image: var(--plate); background-size: cover; background-position: var(--pos, center 32%);
+  background-image: var(--plate); background-size: var(--size, cover); background-position: var(--pos, center 32%);
   opacity: .42; filter: saturate(.92) brightness(1.06);
   -webkit-mask-image: radial-gradient(ellipse 96% 92% at center, #000 58%, transparent 99%);
           mask-image: radial-gradient(ellipse 96% 92% at center, #000 58%, transparent 99%);
