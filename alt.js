@@ -41,20 +41,11 @@
   var searchEl = document.getElementById('mood-search');
   var activeMood = null;
 
+  /* كارت القصيدة: نص منها فقط، بلا تكرار لمحتوى المحطة */
   function poemCard(p) {
-    return '<article class="mood-card poem">' +
-      '<a class="mc-plate" href="' + p.slug + '/" aria-hidden="true" tabindex="-1">' +
-        '<img src="' + p.plate + '" alt="" loading="lazy"' +
-        (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '></a>' +
-      '<div class="mc-body">' +
-        '<div class="mc-station">' + esc(p.station) + '</div>' +
-        '<div class="mc-title">' + esc(p.title) + '</div>' +
-        '<p class="mc-lines">' + esc(p.line) + '</p>' +
-        '<div class="mc-foot">' +
-          '<span class="mc-moods">' + esc(p.moods.join(' / ')) + '</span>' +
-          '<a class="mc-link" href="' + p.slug + '/">اقرأ النص في صفحته <span aria-hidden="true">←</span></a>' +
-        '</div>' +
-      '</div></article>';
+    return '<article class="mood-card flash poem-line"><span class="mc-diamond" aria-hidden="true"></span>' +
+      '<p class="mc-lines">' + esc(p.line) + '</p>' +
+      '<a class="mc-attr" href="' + p.slug + '/">من «' + esc(p.title) + '» ←</a></article>';
   }
   function flashCard(lines) {
     return '<article class="mood-card flash"><span class="mc-diamond" aria-hidden="true"></span>' +
