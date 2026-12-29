@@ -6,10 +6,10 @@
   /* مزاج من عالم المشروع نفسه، لا تصنيفات عامة.
      القصائد: محطة + مزاج + زمن قراءة تقريبي. */
   var POEMS = [
-    { slug: 'poem-teen',  title: 'مولود في الطين',          station: 'المحطة ١', moods: ['غضب', 'سؤال'],        minutes: 3, line: 'الكتابة مش هروب. هنا قررت أتكلم.' },
-    { slug: 'poem-lahyaa', title: 'لا حياء لمن تنادي',        station: 'المحطة ٢', moods: ['غضب', 'سخرية'],       minutes: 3, line: 'اخترت الغضب على الصمت. فسألني: إلى أين؟' },
-    { slug: 'poem-qadiya', title: 'تلك قضية، ولسا العهد حي', station: 'المحطة ٣', moods: ['حنين', 'سؤال'],        minutes: 4, line: 'السؤال مش عني بس.' },
-    { slug: 'poem-sejn',  title: 'سجن العيون',               station: 'المحطة ٤', moods: ['خوف', 'غربة'],         minutes: 2, line: 'كأني حافظ دوري.. في مسرحية بلا جمهور' }
+    { slug: 'poem-teen',  title: 'مولود في الطين',          station: 'المحطة ١', num: '١', plate: 'assets/painting-teen.webp', moods: ['غضب', 'سؤال'],        minutes: 3, line: 'الكتابة مش هروب. هنا قررت أتكلم.' },
+    { slug: 'poem-lahyaa', title: 'لا حياء لمن تنادي',        station: 'المحطة ٢', num: '٢', plate: 'assets/painting-lahyaa.webp', moods: ['غضب', 'سخرية'],       minutes: 3, line: 'اخترت الغضب على الصمت. فسألني: إلى أين؟' },
+    { slug: 'poem-qadiya', title: 'تلك قضية، ولسا العهد حي', station: 'المحطة ٣', num: '٣', plate: 'assets/painting-qadiya.webp', moods: ['حنين', 'سؤال'],        minutes: 4, line: 'السؤال مش عني بس.' },
+    { slug: 'poem-sejn',  title: 'سجن العيون',               station: 'المحطة ٤', num: '٤', plate: 'assets/painting-sejn.webp', moods: ['خوف', 'غربة'],         minutes: 2, line: 'كأني حافظ دوري.. في مسرحية بلا جمهور' }
   ];
   /* ربط الومضات بالمزاج بكلمات من نصها نفسه */
   var MOOD_WORDS = {
@@ -42,14 +42,24 @@
   var activeMood = null;
 
   function poemCard(p) {
-    return '<article class="mood-card"><div class="mc-kind">' + esc(p.station) +
-      ' · ' + esc(p.moods.join(' / ')) + ' · قراءة ' + p.minutes + ' دقائق تقريبًا</div>' +
-      '<div class="mc-title">' + esc(p.title) + '</div>' +
-      '<p class="mc-lines">' + esc(p.line) + '</p>' +
-      '<a href="' + p.slug + '/">اقرأ النص في صفحته ←</a></article>';
+    var chips = p.moods.map(function (m) {
+      return '<span class="mc-chip' + (m === activeMood ? ' on' : '') + '">' + esc(m) + '</span>';
+    }).join('');
+    return '<article class="mood-card poem">' +
+      '<a class="mc-plate" href="' + p.slug + '/" aria-hidden="true" tabindex="-1">' +
+        '<img src="' + p.plate + '" alt="" loading="lazy"></a>' +
+      '<div class="mc-body">' +
+        '<div class="mc-top"><span class="mc-station">' + esc(p.station) + '</span>' + chips +
+          '<span class="mc-min">قراءة ' + p.minutes + ' دقائق تقريبًا</span></div>' +
+        '<div class="mc-title">' + esc(p.title) + '</div>' +
+        '<p class="mc-lines">' + esc(p.line) + '</p>' +
+        '<a class="mc-link" href="' + p.slug + '/">اقرأ النص في صفحته <span aria-hidden="true">←</span></a>' +
+      '</div>' +
+      '<span class="mc-num" aria-hidden="true">' + esc(p.num) + '</span></article>';
   }
   function flashCard(lines) {
-    return '<article class="mood-card"><div class="mc-kind">ومضة من الطريق</div>' +
+    return '<article class="mood-card flash"><span class="mc-diamond" aria-hidden="true"></span>' +
+      '<div class="mc-kind">ومضة من الطريق</div>' +
       '<p class="mc-lines">' + lines.map(esc).join('<br>') + '</p></article>';
   }
 
