@@ -115,26 +115,86 @@
     copyText(dailyLines.join('\n') + '\n— محمد السيد | إلى أين؟', copyBtn);
   });
 
-  /* ١٦) بطاقة مشاركة ذهبية للومضة — تُولّد في المتصفح، بلا خادم */
+  /* ١٦) بطاقة مشاركة «إلى أين؟» — هوية الموقع: خط الهيرو الذهبي، اللوجو، إطار مزدوج */
   var cardBtn = document.getElementById('daily-card');
   if (cardBtn) cardBtn.addEventListener('click', function () {
-    var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
-    x.fillStyle = '#14110e'; x.fillRect(0, 0, 1080, 1350);
-    x.strokeStyle = 'rgba(184,157,106,.55)'; x.lineWidth = 2;
-    x.strokeRect(48, 48, 984, 1254);
-    x.textAlign = 'center'; x.direction = 'rtl';
-    x.fillStyle = '#b89d6a'; x.font = '700 44px Amiri, serif';
-    x.fillText('إلى أين؟', 540, 190);
-    x.fillStyle = '#e9dfcc'; x.font = '400 54px Amiri, serif';
-    var y = 560 - (dailyLines.length - 1) * 55;
-    dailyLines.forEach(function (line) { x.fillText(line, 540, y); y += 110; });
-    x.fillStyle = '#b89d6a'; x.font = '400 36px Amiri, serif';
-    x.fillText('محمد السيد', 540, 1180);
-    var a = document.createElement('a');
-    a.download = 'ila-ayn-wamda.png';
-    a.href = c.toDataURL('image/png');
-    a.click();
+
+    function finish() {
+      var a = document.createElement('a');
+      a.download = 'ila-ayn-wamda.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+    function draw(calligraphy, logo) {
+      /* خلفية داكنة بتدرّج دافئ وتوهّج ذهبي خفيف من أعلى */
+      var g = x.createRadialGradient(W/2, 180, 60, W/2, 180, 900);
+      g.addColorStop(0, '#241c12'); g.addColorStop(.55, '#14110e'); g.addColorStop(1, '#0b0908');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+      /* إطار مزدوج رفيع بزوايا ممتدة */
+      x.strokeStyle = 'rgba(184,157,106,.5)'; x.lineWidth = 2;
+      x.strokeRect(44, 44, W - 88, H - 88);
+      x.strokeStyle = 'rgba(184,157,106,.22)'; x.lineWidth = 1;
+      x.strokeRect(58, 58, W - 116, H - 116);
+      x.strokeStyle = 'rgba(212,175,55,.85)'; x.lineWidth = 3;
+      [[44,44,1,1],[W-44,44,-1,1],[44,H-44,1,-1],[W-44,H-44,-1,-1]].forEach(function (k) {
+        x.beginPath();
+        x.moveTo(k[0] + 54 * k[2], k[1]); x.lineTo(k[0], k[1]); x.lineTo(k[0], k[1] + 54 * k[3]);
+        x.stroke();
+      });
+
+      x.textAlign = 'center'; x.direction = 'rtl';
+
+      /* كلمة «إلى أين؟» بخط الهيرو نفسه — الأسود يختفي بمزج screen */
+      if (calligraphy) {
+        var cw = 430, ch = cw * calligraphy.height / calligraphy.width;
+        x.save();
+        x.globalCompositeOperation = 'screen';
+        x.drawImage(calligraphy, (W - cw) / 2, 96, cw, ch);
+        x.restore();
+      } else {
+        x.fillStyle = '#c9a45c'; x.font = '700 54px Amiri, serif';
+        x.fillText('إلى أين؟', W/2, 190);
+      }
+
+      /* خط ذهبي فاصل بنقطة وسطية */
+      var ly = 372;
+      x.strokeStyle = 'rgba(184,157,106,.45)'; x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(330, ly); x.lineTo(505, ly);
+      x.moveTo(575, ly); x.lineTo(750, ly); x.stroke();
+      x.save(); x.translate(W/2, ly); x.rotate(Math.PI/4);
+      x.fillStyle = '#c9a45c'; x.fillRect(-7, -7, 14, 14); x.restore();
+
+      /* نص الومضة — حجم يتكيّف مع طول السطر */
+      var lines = dailyLines.slice();
+      var size = 64;
+      x.font = '400 ' + size + 'px Amiri, serif';
+      while (size > 40 && lines.some(function (l) { return x.measureText(l).width > W - 260; })) {
+        size -= 4; x.font = '400 ' + size + 'px Amiri, serif';
+      }
+      var lh = size * 1.9;
+      var y = H/2 + 40 - ((lines.length - 1) * lh) / 2;
+      x.fillStyle = '#f0e6d2';
+      lines.forEach(function (line) { x.fillText(line, W/2, y); y += lh; });
+
+      /* التوقيع واللوجو والرابط */
+      if (logo) x.drawImage(logo, W/2 - 34, H - 252, 68, 68);
+      x.fillStyle = '#c9a45c'; x.font = '700 40px Amiri, serif';
+      x.fillText('محمد السيد', W/2, H - 138);
+      x.fillStyle = 'rgba(233,223,204,.55)'; x.font = '400 27px Cairo, sans-serif';
+      x.direction = 'ltr';
+      x.fillText('mo-elsayed32.github.io/Ela-ayn', W/2, H - 92);
+      finish();
+    }
+    var cal = new Image(), lg = new Image(), pending = 2;
+    function ready() { if (--pending === 0) draw(cal.naturalWidth ? cal : null, lg.naturalWidth ? lg : null); }
+    cal.onload = cal.onerror = ready;
+    lg.onload = lg.onerror = ready;
+    cal.src = 'assets/hero-calligraphy.jpg';
+    lg.src = 'assets/navbar-logo-dark.png';
   });
 
   /* ٣) تحميل كسول لخلفيات المحطات بعد الأولى */
