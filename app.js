@@ -803,6 +803,27 @@ function dismissFlashImmediately() {
 function runIntro() {
   const overlay   = document.getElementById('intro-overlay');
   const typer     = document.getElementById('intro-typewriter');
+  const skipBtn   = document.getElementById('intro-skip');
+  let introDone = false;
+  function finishIntro(fast) {
+    if (introDone) return; introDone = true;
+    try { localStorage.setItem('ilayna-intro-seen', '1'); } catch (e) {}
+    overlay.style.transition = 'opacity ' + (fast ? 250 : 1100) + 'ms cubic-bezier(.4,0,.2,1)';
+    overlay.style.opacity = '0';
+    setTimeout(() => { overlay.style.display = 'none'; playHeroEntrance(); }, fast ? 260 : 1100);
+  }
+  // العائد أو من يفضّل تقليل الحركة: لا مقدمة كاملة كل مرة
+  let seenIntro = false;
+  try { seenIntro = localStorage.getItem('ilayna-intro-seen') === '1'; } catch (e) {}
+  if (seenIntro || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    overlay.style.display = 'none';
+    if (typeof finishHeroEntrance === 'function') finishHeroEntrance();
+    return;
+  }
+  if (skipBtn) skipBtn.addEventListener('click', () => finishIntro(true));
+  document.addEventListener('keydown', function escSkip(e) {
+    if (e.key === 'Escape') { finishIntro(true); document.removeEventListener('keydown', escSkip); }
+  });
   // Full intro text (typewriter)
   const line1 = 'في زمن كلّه ماشي';
   const line2 = 'حد لسا بيسأل..';
@@ -850,11 +871,7 @@ function runIntro() {
     }, 280);
   }
 
-  function revealHero() {
-    overlay.style.transition = 'opacity 1100ms cubic-bezier(.4,0,.2,1)';
-    overlay.style.opacity = '0';
-    setTimeout(() => { overlay.style.display = 'none'; playHeroEntrance(); }, 1100);
-  }
+  function revealHero() { finishIntro(false); }
 
   // Start typing after brief pause
   setTimeout(typeChar, 500);

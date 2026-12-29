@@ -1,0 +1,92 @@
+/* «إلى أين؟» — طبقة التحسينات على النسخة البديلة فقط.
+   الهوية كما هي: داكن/ذهبي، كالغرافي، رحلة محطات. لا قالب مؤلف عام. */
+
+/* ١) زر تخطي الافتتاحية */
+#intro-overlay { pointer-events: auto !important; }
+.intro-skip {
+  position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+  font-family: 'Tajawal', sans-serif; font-size: .82rem; letter-spacing: .14em;
+  color: var(--text2); background: transparent;
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: .55rem 1.4rem; cursor: pointer; opacity: .85;
+  transition: opacity .3s, border-color .3s, color .3s;
+}
+.intro-skip:hover, .intro-skip:focus-visible { opacity: 1; color: var(--gold); border-color: var(--gold); outline: none; }
+
+/* ٧) المؤشر: نظامي على اللمس وتقليل الحركة وداخل النصوص */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  body, a, button, input, textarea, select, label { cursor: auto !important; }
+  #cur, #cur-r { display: none !important; }
+}
+input, textarea { cursor: text !important; }
+
+/* ٨+١٠+١٢) اختر شعورك + بحث + ومضة اليوم */
+.mood-sec { max-width: 760px; margin: 0 auto; padding: 5rem 1.5rem 1rem; text-align: center; }
+.mood-sec h2 { font-family: 'Amiri', serif; font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--text); margin: .6rem 0 .4rem; }
+.mood-sec .mood-sub { font-family: 'Amiri', serif; color: var(--text2); line-height: 2.2; margin: 0 0 1.8rem; }
+.mood-chips { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-bottom: 1.6rem; }
+.mood-chip {
+  font-family: 'Amiri', serif; font-size: 1.05rem; color: var(--text2);
+  background: transparent; border: 1px solid var(--border); border-radius: 999px;
+  padding: .45rem 1.3rem; cursor: pointer; transition: all .3s;
+}
+.mood-chip:hover, .mood-chip:focus-visible { color: var(--gold); border-color: var(--gold); outline: none; }
+.mood-chip[aria-pressed="true"] { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+.mood-search {
+  width: min(440px, 100%); font-family: 'Tajawal', sans-serif; font-size: .95rem;
+  color: var(--text); background: transparent; border: 1px solid var(--border);
+  border-radius: 999px; padding: .7rem 1.3rem; text-align: center; outline: none;
+}
+.mood-search:focus { border-color: var(--gold); }
+.mood-results { margin-top: 2rem; display: grid; gap: 1rem; text-align: right; }
+.mood-card {
+  border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.4rem;
+  background: rgba(184, 157, 106, .04);
+}
+.mood-card .mc-kind { font-family: 'Tajawal', sans-serif; font-size: .7rem; letter-spacing: .18em; color: var(--gold); }
+.mood-card .mc-title { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--text); margin: .3rem 0; }
+.mood-card .mc-lines { font-family: 'Amiri', serif; color: var(--text2); line-height: 2.1; margin: .3rem 0; }
+.mood-card a { color: var(--gold); text-decoration: none; font-family: 'Tajawal', sans-serif; font-size: .85rem; }
+.mood-card a:hover { text-decoration: underline; }
+.mood-empty { font-family: 'Amiri', serif; color: var(--text2); line-height: 2.2; }
+.daily-flash {
+  margin: 2.6rem auto 0; max-width: 560px; border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+.daily-flash .df-label { font-family: 'Tajawal', sans-serif; font-size: .72rem; letter-spacing: .22em; color: var(--gold); }
+.daily-flash .df-text { font-family: 'Amiri', serif; font-size: clamp(1.15rem, 2.6vw, 1.45rem); color: var(--text); line-height: 2.3; margin: 1rem 0 1.2rem; }
+.df-actions { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+.df-btn {
+  font-family: 'Tajawal', sans-serif; font-size: .82rem; color: var(--text2);
+  background: transparent; border: 1px solid var(--border); border-radius: 999px;
+  padding: .5rem 1.2rem; cursor: pointer; transition: all .3s;
+}
+.df-btn:hover, .df-btn:focus-visible { color: var(--gold); border-color: var(--gold); outline: none; }
+
+/* ١١) مسودة وعد النشرة — للمراجعة على البديل فقط */
+.letter-draft {
+  max-width: 640px; margin: 4rem auto 0; padding: 2.2rem 1.5rem; text-align: center;
+  border: 1px dashed var(--border); border-radius: 16px;
+}
+.letter-draft .ld-badge { font-family: 'Tajawal', sans-serif; font-size: .68rem; letter-spacing: .2em; color: var(--gold); }
+.letter-draft h3 { font-family: 'Amiri', serif; font-weight: 400; font-size: 1.5rem; color: var(--text); margin: .7rem 0 .4rem; }
+.letter-draft p { font-family: 'Amiri', serif; color: var(--text2); line-height: 2.3; margin: .4rem 0 1.2rem; }
+.letter-draft .ld-links { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+.letter-draft a {
+  font-family: 'Tajawal', sans-serif; font-size: .85rem; color: var(--gold);
+  border: 1px solid var(--border); border-radius: 999px; padding: .55rem 1.3rem; text-decoration: none;
+}
+.letter-draft a:hover { border-color: var(--gold); }
+
+/* ٦) سؤال محدد قبل نموذج التواصل */
+.contact-question { font-family: 'Amiri', serif; font-size: 1.15rem; color: var(--text); line-height: 2.2; margin-top: 1rem; }
+.contact-direct { font-family: 'Tajawal', sans-serif; font-size: .85rem; color: var(--text2); line-height: 2; margin-top: .6rem; }
+.contact-direct a { color: var(--gold); text-decoration: none; }
+.contact-direct a:hover { text-decoration: underline; }
+
+/* ١٣) تاريخ قسم الآن */
+.now-date { font-family: 'Tajawal', sans-serif; font-size: .75rem; letter-spacing: .16em; color: var(--text3); margin-top: 1.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-chip, .df-btn, .intro-skip { transition: none; }
+}

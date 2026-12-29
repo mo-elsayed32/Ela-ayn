@@ -27,12 +27,28 @@ body{margin:0;background:#14110e;color:#e9dfcc;font-family:'Amiri',serif;line-he
 main{max-width:34rem;margin:0 auto;padding:4rem 1.5rem}
 h1{color:#b89d6a;font-weight:700;font-size:2rem}
 p{margin:2rem 0} a{color:#b89d6a}
+
+.meta-line{font-family:Tahoma,sans-serif;font-size:.78rem;letter-spacing:.14em;color:#b89d6a;margin-top:-1rem}
+.poem-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:3rem 0 1rem;border-top:1px solid rgba(184,157,106,.25);padding-top:1.6rem;font-size:1rem}
+.poem-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:1.4rem 0}
+.poem-actions button{font-family:Tahoma,sans-serif;font-size:.82rem;color:#e9dfcc;background:transparent;border:1px solid rgba(184,157,106,.45);border-radius:999px;padding:.55rem 1.3rem;cursor:pointer}
+.poem-actions button:hover{color:#b89d6a;border-color:#b89d6a}
+main p{cursor:pointer}
+.hint{font-size:.85rem;color:#9c8a72}
+.letter-mini{border:1px dashed rgba(184,157,106,.4);border-radius:14px;padding:1.4rem;margin:2.4rem 0}
+.letter-mini .badge{font-family:Tahoma,sans-serif;font-size:.65rem;letter-spacing:.2em;color:#b89d6a}
 </style>
+<meta name="author" content="محمد السيد">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"سجن العيون","url":"https://mo-elsayed32.github.io/Ela-ayn/poem-sejn/","inLanguage":"ar","author":{"@type":"Person","name":"محمد السيد","url":"https://mo-elsayed32.github.io/Ela-ayn/"}}
+</script>
 </head>
 <body>
 <main>
 <h1>سجن العيون</h1>
 <p>محمد السيد</p>
+<p class="meta-line">المحطة ٤ · خوف / غربة · قراءة 2 دقائق تقريبًا</p>
+<p class="hint">دوس على أي مقطع عشان تنسخه باسمه.</p>
 <p>لو قلتلك إني بحزن.. هتقول لي عادي<br>
 طب &quot;مش سعيد&quot;؟ برضو مش هتصدقني المرادي<br>
 ولو عرفت إن الدنيا دايرة فيا بترازي؟<br>
@@ -78,6 +94,30 @@ p{margin:2rem 0} a{color:#b89d6a}
 يسألني: &quot;إنت مين؟&quot;<br>
 وأرد بصوت مطعون: &quot;أنا واحد كان نفسه يعيش... بس تايه في سجن العيون&quot;</p>
 <p><a href="../#/poem-sejn">اقرأ النص كاملًا في «إلى أين؟»</a></p>
+<nav class="poem-nav" aria-label="بين المحطات"><a href="../poem-qadiya/">← تلك قضية، ولسا العهد حي</a><a href="../#mood">اختر شعورك</a><span></span></nav><div class="poem-actions">
+<button type="button" id="share-poem">شارك القصيدة</button>
+<a href="../#/poem-sejn" style="align-self:center">اقرأها داخل الرحلة</a>
+</div>
+<div class="letter-mini">
+<div class="badge">مسودة للمراجعة — ليست وعدًا منشورًا بعد</div>
+<p>«ومضة واحدة كل جمعة، من الطريق، وقصيدة لما تكتمل. لا أكثر.»</p>
+<p><a href="https://elaayn.substack.com/" target="_blank" rel="noopener">Substack</a> · <a href="https://t.me/eila_ain" target="_blank" rel="noopener">تيليجرام</a> · <a href="../links/">كل الروابط</a></p>
+</div>
+<script>
+document.querySelectorAll('main p').forEach(function(p){
+  p.addEventListener('click',function(){
+    var t=p.innerText.trim(); if(!t||t.length<8) return;
+    if(navigator.clipboard) navigator.clipboard.writeText(t+'\n— محمد السيد | إلى أين؟');
+    var old=p.style.color; p.style.color='#b89d6a';
+    setTimeout(function(){p.style.color=old;},900);
+  });
+});
+document.getElementById('share-poem').addEventListener('click',function(){
+  var data={title:document.title,url:location.href};
+  if(navigator.share) navigator.share(data).catch(function(){});
+  else if(navigator.clipboard) navigator.clipboard.writeText(location.href);
+});
+</script>
 </main>
 </body>
 </html>
