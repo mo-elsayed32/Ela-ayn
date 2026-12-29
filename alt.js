@@ -42,20 +42,15 @@
   var activeMood = null;
 
   function poemCard(p) {
-    var chips = p.moods.map(function (m) {
-      return '<span class="mc-chip' + (m === activeMood ? ' on' : '') + '">' + esc(m) + '</span>';
-    }).join('');
     return '<article class="mood-card poem">' +
       '<a class="mc-plate" href="' + p.slug + '/" aria-hidden="true" tabindex="-1">' +
         '<img src="' + p.plate + '" alt="" loading="lazy"></a>' +
       '<div class="mc-body">' +
-        '<div class="mc-top"><span class="mc-station">' + esc(p.station) + '</span>' + chips +
-          '<span class="mc-min">قراءة ' + p.minutes + ' دقائق تقريبًا</span></div>' +
+        '<div class="mc-kind">' + esc(p.station) + ' · ' + esc(p.moods.join(' / ')) + '</div>' +
         '<div class="mc-title">' + esc(p.title) + '</div>' +
         '<p class="mc-lines">' + esc(p.line) + '</p>' +
         '<a class="mc-link" href="' + p.slug + '/">اقرأ النص في صفحته <span aria-hidden="true">←</span></a>' +
-      '</div>' +
-      '<span class="mc-num" aria-hidden="true">' + esc(p.num) + '</span></article>';
+      '</div></article>';
   }
   function flashCard(lines) {
     return '<article class="mood-card flash"><span class="mc-diamond" aria-hidden="true"></span>' +
