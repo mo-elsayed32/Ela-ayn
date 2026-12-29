@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://mo-elsayed32.github.io/Ela-ayn/links/">
   <link rel="icon" type="image/png" href="../assets/navbar-logo-dark.png">
   <link rel="apple-touch-icon" href="../assets/navbar-logo-dark.png">
-  <link rel="preload" as="image" href="../assets/hero-calligraphy-transparent.webp">
+  <link rel="preload" as="image" href="../assets/hero-calligraphy.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:site_name" content="إلى أين؟">
@@ -91,8 +91,13 @@
     .logo-badge img{width:74px;height:74px;object-fit:contain}
     .eyebrow{position:relative;margin:22px 0 0;color:var(--gold-2);font-size:.78rem;font-weight:800;letter-spacing:.18em}
     h1{position:relative;margin:2px auto 0;width:min(520px,94vw);line-height:0}
-    h1 img{
-      width:100%;height:auto;display:block;
+    .calligraphy{
+      width:100%;aspect-ratio:1226/614;display:block;
+      background:url("../assets/hero-calligraphy.jpg") center/contain no-repeat;
+      -webkit-mask-image:url("../assets/hero-calligraphy.jpg");
+      -webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;
+      mask-image:url("../assets/hero-calligraphy.jpg");
+      mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-mode:luminance;
       filter:drop-shadow(0 18px 34px rgba(198,154,85,.16));
     }
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -208,7 +213,7 @@
       <p class="eyebrow">مشروع أدبي</p>
       <h1>
         <span class="sr-only">إلى أين؟</span>
-        <img src="../assets/hero-calligraphy-transparent.webp" alt="" width="872" height="564" fetchpriority="high">
+        <span class="calligraphy" role="img" aria-label="إلى أين؟"></span>
       </h1>
       <p class="name">محمد السيد</p>
       <p class="tagline">تجربة أدبية مستقلة لمحمد السيد، تضم نصوصًا وومضات عن الإنسان والحياة وما يتركه الطريق فينا.</p>
