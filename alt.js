@@ -6,10 +6,10 @@
   /* مزاج من عالم المشروع نفسه، لا تصنيفات عامة.
      القصائد: محطة + مزاج + زمن قراءة تقريبي. */
   var POEMS = [
-    { slug: 'poem-teen',  title: 'مولود في الطين',          station: 'المحطة ١', num: '١', plate: 'assets/painting-teen.webp', moods: ['غضب', 'سؤال'],        minutes: 3, line: 'الكتابة مش هروب. هنا قررت أتكلم.' },
-    { slug: 'poem-lahyaa', title: 'لا حياء لمن تنادي',        station: 'المحطة ٢', num: '٢', plate: 'assets/painting-lahyaa.webp', moods: ['غضب', 'سخرية'],       minutes: 3, line: 'اخترت الغضب على الصمت. فسألني: إلى أين؟' },
-    { slug: 'poem-qadiya', title: 'تلك قضية، ولسا العهد حي', station: 'المحطة ٣', num: '٣', plate: 'assets/painting-qadiya.webp', pos: '18% center', moods: ['حنين', 'سؤال'],        minutes: 4, line: 'السؤال مش عني بس.' },
-    { slug: 'poem-sejn',  title: 'سجن العيون',               station: 'المحطة ٤', num: '٤', plate: 'assets/painting-sejn.webp', moods: ['خوف', 'غربة'],         minutes: 2, line: 'كأني حافظ دوري.. في مسرحية بلا جمهور' }
+    { slug: 'poem-teen',  title: 'مولود في الطين',          station: 'المحطة ١', num: '١', plate: 'assets/painting-teen.webp', moods: ['غضب', 'سؤال'],        minutes: 3, line: 'الكتابة مش هروب. هنا قررت أتكلم.', verse: ['زرعونا في الوحل وقالوا طيروا', 'كأن الطين جناح من خيرهم'] },
+    { slug: 'poem-lahyaa', title: 'لا حياء لمن تنادي',        station: 'المحطة ٢', num: '٢', plate: 'assets/painting-lahyaa.webp', moods: ['غضب', 'سخرية'],       minutes: 3, line: 'اخترت الغضب على الصمت. فسألني: إلى أين؟', verse: ['بنادي في زمن كله ماشي بوشّين', 'الضحك في وشّك.. والغلّ مالي العين'] },
+    { slug: 'poem-qadiya', title: 'تلك قضية، ولسا العهد حي', station: 'المحطة ٣', num: '٣', plate: 'assets/painting-qadiya.webp', pos: '18% center', moods: ['حنين', 'سؤال'],        minutes: 4, line: 'السؤال مش عني بس.', verse: ['في طفل نام بدري', 'من غير ما يشوف العيد'] },
+    { slug: 'poem-sejn',  title: 'سجن العيون',               station: 'المحطة ٤', num: '٤', plate: 'assets/painting-sejn.webp', moods: ['خوف', 'غربة'],         minutes: 2, line: 'كأني حافظ دوري.. في مسرحية بلا جمهور', verse: ['بمد إيدي للنور.. ترجعني ألف ظنون', 'والقى روحي وحدي.. في سجن العيون'] }
   ];
   /* ربط الومضات بالمزاج بكلمات من نصها نفسه */
   var MOOD_WORDS = {
@@ -41,10 +41,11 @@
   var searchEl = document.getElementById('mood-search');
   var activeMood = null;
 
-  /* كارت القصيدة: نص منها فقط، بلا تكرار لمحتوى المحطة */
+  /* كارت القصيدة: بيت منها يشدّ الزائر، ولوحتها خلفية بشفافية محسوبة */
   function poemCard(p) {
-    return '<article class="mood-card flash poem-line"><span class="mc-diamond" aria-hidden="true"></span>' +
-      '<p class="mc-lines">' + esc(p.line) + '</p>' +
+    return '<article class="mood-card flash poem-line" style="--plate:url(' + p.plate + ')">' +
+      '<span class="mc-diamond" aria-hidden="true"></span>' +
+      '<p class="mc-lines">' + p.verse.map(esc).join('<br>') + '</p>' +
       '<a class="mc-attr" href="' + p.slug + '/">من «' + esc(p.title) + '» ←</a></article>';
   }
   function flashCard(lines) {
