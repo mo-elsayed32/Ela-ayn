@@ -43,7 +43,7 @@
 
   /* كارت القصيدة: بيت منها يشدّ الزائر، ولوحتها خلفية بشفافية محسوبة */
   function poemCard(p) {
-    return '<article class="mood-card flash poem-line" style="--plate:url(' + p.plate + ')">' +
+    return '<article class="mood-card flash poem-line" style="--plate:url(' + p.plate + ');--pos:' + (p.pos || 'center 32%') + ';--size:' + (p.size || 'cover') + '">' +
       '<span class="mc-diamond" aria-hidden="true"></span>' +
       '<p class="mc-lines">' + p.verse.map(esc).join('<br>') + '</p>' +
       '<a class="mc-attr" href="' + p.slug + '/">من «' + esc(p.title) + '» ←</a></article>';
