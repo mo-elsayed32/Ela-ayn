@@ -251,3 +251,54 @@ input, textarea { cursor: text !important; }
   .mood-card.poem-line::after, .mc-go { transition: none; }
   .mood-card.poem-line:hover::after { transform: none; }
 }
+
+/* ── نظام كروت Editorial متكامل ──
+   كل تكوين له معالجة صورة وطباعة خاصة، وخط طريق يربط الصفحة */
+.mood-results { position: relative; }
+.mood-results::before {
+  content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 50%;
+  width: 1px; background: linear-gradient(to bottom, transparent, rgba(212,175,55,.22) 12%, rgba(212,175,55,.22) 88%, transparent);
+  pointer-events: none;
+}
+.mood-card { background: linear-gradient(160deg, rgba(184,157,106,.055), rgba(0,0,0,.14)); }
+/* v1: مشهد كامل، الصورة هي المسرح والنص في ثلثه */
+.mood-card.v1 { min-height: 420px; justify-content: flex-end; }
+.mood-card.v1::after { opacity: .55; -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 98%); mask-image: linear-gradient(to top, #000 55%, transparent 98%); }
+.mood-card.v1 .mc-lines { font-size: clamp(1.8rem, 4.2vw, 2.6rem); }
+/* v2: لوحة جانبية حادة الحافة داخل الكارت، نص بجانبها */
+.mood-card.v2::after {
+  inset-inline-start: auto; width: 42%; opacity: .6;
+  -webkit-mask-image: linear-gradient(to left, #000 62%, transparent 99%);
+          mask-image: linear-gradient(to left, #000 62%, transparent 99%);
+}
+.mood-card.v2 .mc-lines, .mood-card.v2 .mc-kicker, .mood-card.v2 .mc-foot { max-width: 56%; }
+/* v3: شريط صورة علوي سينمائي، النص تحته بمحاذاة معاكسة */
+.mood-card.v3 { padding-top: 11rem; }
+.mood-card.v3::after {
+  bottom: auto; height: 9.5rem; opacity: .62;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 99%);
+          mask-image: linear-gradient(to bottom, #000 58%, transparent 99%);
+}
+/* v4: إطار داخلي مزدوج واقتباس متمركز، الصورة همس خلفي */
+.mood-card.v4 { box-shadow: inset 0 0 0 1px rgba(212,175,55,.35), inset 0 0 0 7px var(--bg), inset 0 0 0 8px rgba(212,175,55,.22), inset 0 0 64px 18px var(--bg); }
+.mood-card.v4::after { opacity: .26; }
+.mood-card.v4 .mc-lines { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+/* الومضات: معالجات طباعية مختلفة، لا صور */
+.mood-card.flash { background: transparent; border-color: rgba(184,157,106,.2); }
+.mood-card.f1 .mc-lines { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.mood-card.f1 .mc-lines::first-letter { color: var(--gold); font-size: 1.6em; line-height: 1; }
+.mood-card.f2 { border-inline-start: 2px solid rgba(212,175,55,.6); border-radius: 0 6px 6px 0; }
+.mood-card.f3 .mc-lines { font-style: italic; }
+.mood-card.f3::after {
+  content: "؟"; position: absolute; inset-inline-end: .6rem; top: -.4rem;
+  font-family: 'Amiri', serif; font-size: 5rem; color: rgba(212,175,55,.14); pointer-events: none;
+}
+@media (max-width: 760px) {
+  .mood-card.v1 { min-height: 380px; }
+  .mood-card.v2::after { width: 100%; height: 46%; bottom: auto; opacity: .5;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 99%);
+            mask-image: linear-gradient(to bottom, #000 55%, transparent 99%); }
+  .mood-card.v2 { padding-top: 10.5rem; }
+  .mood-card.v2 .mc-lines, .mood-card.v2 .mc-kicker, .mood-card.v2 .mc-foot { max-width: 100%; }
+  .mood-results::before { inset-inline-start: 1.1rem; }
+}
