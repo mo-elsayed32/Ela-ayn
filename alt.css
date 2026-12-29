@@ -164,11 +164,18 @@ input, textarea { cursor: text !important; }
 .mc-attr { font-family: 'Amiri', serif; font-size: .98rem; color: var(--gold); text-decoration: none; }
 .mc-attr:hover { text-decoration: underline; }
 
-/* لوحة القصيدة خلفية للكارت بشفافية محسوبة: حاضرة ولا تنافس النص */
-.mood-card.poem-line { isolation: isolate; }
+/* لوحة القصيدة داخل الكارت: حافة ريشية تذوب في لون الكارت، بلا حد حاد */
+.mood-card.poem-line {
+  isolation: isolate;
+  box-shadow: inset 0 0 64px 18px var(--bg), 0 14px 34px rgba(0,0,0,.28);
+}
 .mood-card.poem-line::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background-image: var(--plate); background-size: cover; background-position: center 30%;
-  opacity: .2; filter: saturate(.85);
+  background-image: var(--plate); background-size: cover; background-position: center 32%;
+  opacity: .42; filter: saturate(.92) brightness(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 96% 92% at center, #000 58%, transparent 99%);
+          mask-image: radial-gradient(ellipse 96% 92% at center, #000 58%, transparent 99%);
 }
-.mood-card.poem-line .mc-lines { text-shadow: 0 2px 14px rgba(0,0,0,.85); }
+[data-theme="light"] .mood-card.poem-line::after { opacity: .3; filter: saturate(.85) brightness(1.12); }
+.mood-card.poem-line .mc-lines { text-shadow: 0 2px 16px rgba(0,0,0,.9), 0 0 34px rgba(0,0,0,.55); }
+[data-theme="light"] .mood-card.poem-line .mc-lines { text-shadow: 0 1px 12px rgba(245,239,227,.95); }
