@@ -8,7 +8,7 @@
   var POEMS = [
     { slug: 'poem-teen',  title: 'مولود في الطين',          station: 'المحطة ١', num: '١', plate: 'assets/painting-teen.webp', moods: ['غضب', 'سؤال'],        minutes: 3, line: 'الكتابة مش هروب. هنا قررت أتكلم.' },
     { slug: 'poem-lahyaa', title: 'لا حياء لمن تنادي',        station: 'المحطة ٢', num: '٢', plate: 'assets/painting-lahyaa.webp', moods: ['غضب', 'سخرية'],       minutes: 3, line: 'اخترت الغضب على الصمت. فسألني: إلى أين؟' },
-    { slug: 'poem-qadiya', title: 'تلك قضية، ولسا العهد حي', station: 'المحطة ٣', num: '٣', plate: 'assets/painting-qadiya.webp', moods: ['حنين', 'سؤال'],        minutes: 4, line: 'السؤال مش عني بس.' },
+    { slug: 'poem-qadiya', title: 'تلك قضية، ولسا العهد حي', station: 'المحطة ٣', num: '٣', plate: 'assets/painting-qadiya.webp', pos: '18% center', moods: ['حنين', 'سؤال'],        minutes: 4, line: 'السؤال مش عني بس.' },
     { slug: 'poem-sejn',  title: 'سجن العيون',               station: 'المحطة ٤', num: '٤', plate: 'assets/painting-sejn.webp', moods: ['خوف', 'غربة'],         minutes: 2, line: 'كأني حافظ دوري.. في مسرحية بلا جمهور' }
   ];
   /* ربط الومضات بالمزاج بكلمات من نصها نفسه */
@@ -44,12 +44,16 @@
   function poemCard(p) {
     return '<article class="mood-card poem">' +
       '<a class="mc-plate" href="' + p.slug + '/" aria-hidden="true" tabindex="-1">' +
-        '<img src="' + p.plate + '" alt="" loading="lazy"></a>' +
+        '<img src="' + p.plate + '" alt="" loading="lazy"' +
+        (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '></a>' +
       '<div class="mc-body">' +
-        '<div class="mc-kind">' + esc(p.station) + ' · ' + esc(p.moods.join(' / ')) + '</div>' +
+        '<div class="mc-station">' + esc(p.station) + '</div>' +
         '<div class="mc-title">' + esc(p.title) + '</div>' +
         '<p class="mc-lines">' + esc(p.line) + '</p>' +
-        '<a class="mc-link" href="' + p.slug + '/">اقرأ النص في صفحته <span aria-hidden="true">←</span></a>' +
+        '<div class="mc-foot">' +
+          '<span class="mc-moods">' + esc(p.moods.join(' / ')) + '</span>' +
+          '<a class="mc-link" href="' + p.slug + '/">اقرأ النص في صفحته <span aria-hidden="true">←</span></a>' +
+        '</div>' +
       '</div></article>';
   }
   function flashCard(lines) {
