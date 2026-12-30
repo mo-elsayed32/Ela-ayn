@@ -32,8 +32,20 @@
   }, 20000);
 </script>
 <link rel="preload" as="image" href="assets/hero-calligraphy.jpg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="experiment.css?v=20261202-mobile-reading">
+<link rel="stylesheet" href="style.css?v=20261229-alt">
+<link rel="stylesheet" href="experiment.css?v=20261229-alt">
+<link rel="stylesheet" href="alt.css?v=20261229-557956">
+<meta name="author" content="محمد السيد">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://mo-elsayed32.github.io/Ela-ayn/#mohammed","name":"محمد السيد","url":"https://mo-elsayed32.github.io/Ela-ayn/","sameAs":["https://elaayn.substack.com/","https://t.me/eila_ain","https://www.instagram.com/moel.sayed32/","https://www.tiktok.com/@moel.sayed32","https://x.com/ilaayn"]},
+{"@type":"WebSite","name":"إلى أين؟","url":"https://mo-elsayed32.github.io/Ela-ayn/","inLanguage":"ar","author":{"@id":"https://mo-elsayed32.github.io/Ela-ayn/#mohammed"}},
+{"@type":"CreativeWork","name":"مولود في الطين","url":"https://mo-elsayed32.github.io/Ela-ayn/poem-teen/","inLanguage":"ar","author":{"@id":"https://mo-elsayed32.github.io/Ela-ayn/#mohammed"}},
+{"@type":"CreativeWork","name":"لا حياء لمن تنادي","url":"https://mo-elsayed32.github.io/Ela-ayn/poem-lahyaa/","inLanguage":"ar","author":{"@id":"https://mo-elsayed32.github.io/Ela-ayn/#mohammed"}},
+{"@type":"CreativeWork","name":"تلك قضية، ولسا العهد حي","url":"https://mo-elsayed32.github.io/Ela-ayn/poem-qadiya/","inLanguage":"ar","author":{"@id":"https://mo-elsayed32.github.io/Ela-ayn/#mohammed"}},
+{"@type":"CreativeWork","name":"سجن العيون","url":"https://mo-elsayed32.github.io/Ela-ayn/poem-sejn/","inLanguage":"ar","author":{"@id":"https://mo-elsayed32.github.io/Ela-ayn/#mohammed"}}
+]}
+</script>
 </head>
 <body>
 
@@ -56,6 +68,7 @@
 
   <!-- Intro overlay -->
   <div id="intro-overlay" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none;">
+    <button type="button" class="intro-skip" id="intro-skip">تخطّي المقدمة ←</button>
     <p id="intro-typewriter" style="font-family:'Amiri',serif;font-size:clamp(1.1rem,2vw,1.4rem);color:var(--text2);text-align:center;line-height:2.2;direction:rtl;"></p>
   </div>
 
@@ -92,8 +105,32 @@
 
 <section class="station-journey" id="texts" aria-label="المحطات">
 <div class="station-stage">
-<div class="station-wash" aria-hidden="true"><div style="background-image:url(assets/painting-teen.webp)"></div><div style="background-image:url(assets/painting-lahyaa.webp)"></div><div style="background-image:url(assets/painting-qadiya.webp)"></div><div style="background-image:url(assets/painting-sejn.webp)"></div></div><div class="station-heading"><span>المحطات</span><button aria-pressed="false" class="reading-mode" type="button">عرض ثابت</button></div><div class="station-world"><article class="station" data-station="0"><div class="station-art" aria-hidden="true"><img src="assets/painting-teen.webp" alt="" decoding="async"></div><div class="station-copy"><span class="station-num">المحطة ١</span><h2><a href="#/poem-teen" onclick="event.preventDefault();goTo('poem-teen')">مولود في الطين</a></h2><p>الكتابة مش هروب. هنا قررت أتكلم.</p><a class="station-read" href="#/poem-teen" onclick="event.preventDefault();goTo('poem-teen')">اقرأ النص <span aria-hidden="true">←</span></a></div></article><article class="station" data-station="1"><div class="station-art" aria-hidden="true"><img src="assets/painting-lahyaa.webp" alt="" decoding="async"></div><div class="station-copy"><span class="station-num">المحطة ٢</span><h2><a href="#/poem-lahyaa" onclick="event.preventDefault();goTo('poem-lahyaa')">لا حياء لمن تنادي</a></h2><p>اخترت الغضب على الصمت. فسألني: إلى أين؟</p><a class="station-read" href="#/poem-lahyaa" onclick="event.preventDefault();goTo('poem-lahyaa')">اقرأ النص <span aria-hidden="true">←</span></a></div></article><article class="station" data-station="2"><div class="station-art" aria-hidden="true"><img src="assets/painting-qadiya.webp" alt="" decoding="async"></div><div class="station-copy"><span class="station-num">المحطة ٣</span><h2><a href="#/poem-qadiya" onclick="event.preventDefault();goTo('poem-qadiya')">تلك قضية، ولسا العهد حي</a></h2><p>السؤال مش عني بس.</p><a class="station-read" href="#/poem-qadiya" onclick="event.preventDefault();goTo('poem-qadiya')">اقرأ النص <span aria-hidden="true">←</span></a></div></article><article class="station" data-station="3"><div class="station-art" aria-hidden="true"><img src="assets/painting-sejn.webp" alt="" decoding="async"></div><div class="station-copy"><span class="station-num">المحطة ٤</span><h2><a href="#/poem-sejn" onclick="event.preventDefault();goTo('poem-sejn')">سجن العيون</a></h2><p>كأني حافظ دوري.. في مسرحية بلا جمهور</p><a class="station-read" href="#/poem-sejn" onclick="event.preventDefault();goTo('poem-sejn')">اقرأ النص <span aria-hidden="true">←</span></a></div></article></div><nav class="station-controls" aria-label="اختر محطة"><button type="button" data-stop="0" aria-label="المحطة ١: مولود في الطين"><span>١</span><i></i></button><button type="button" data-stop="1" aria-label="المحطة ٢: لا حياء لمن تنادي"><span>٢</span><i></i></button><button type="button" data-stop="2" aria-label="المحطة ٣: تلك قضية، ولسا العهد حي"><span>٣</span><i></i></button><button type="button" data-stop="3" aria-label="المحطة ٤: سجن العيون"><span>٤</span><i></i></button><span class="station-scroll-note">مرّر لتكمل الرحلة</span></nav></div></section>
-  <section class="sec" id="about" tabindex="-1">
+<div class="station-wash" aria-hidden="true"><div style="background-image:url(assets/painting-teen.webp)"></div><div data-bg="assets/painting-lahyaa.webp"></div><div data-bg="assets/painting-qadiya.webp"></div><div data-bg="assets/painting-sejn.webp"></div></div><div class="station-heading"><span>المحطات</span><button aria-pressed="false" class="reading-mode" type="button">عرض ثابت</button></div><div class="station-world"><article class="station" data-station="0"><div class="station-art" aria-hidden="true"><img src="assets/painting-teen.webp" alt="" decoding="async" width="900" height="1350" fetchpriority="high"></div><div class="station-copy"><span class="station-num">المحطة ١</span><h2><a href="poem-teen/">مولود في الطين</a></h2><p>الكتابة مش هروب. هنا قررت أتكلم.</p><a class="station-read" href="poem-teen/">اقرأ النص <span aria-hidden="true">←</span></a></div></article><article class="station" data-station="1"><div class="station-art" aria-hidden="true"><img src="assets/painting-lahyaa.webp" alt="" decoding="async" loading="lazy" width="900" height="1350"></div><div class="station-copy"><span class="station-num">المحطة ٢</span><h2><a href="poem-lahyaa/">لا حياء لمن تنادي</a></h2><p>اخترت الغضب على الصمت. فسألني: إلى أين؟</p><a class="station-read" href="poem-lahyaa/">اقرأ النص <span aria-hidden="true">←</span></a></div></article><article class="station" data-station="2"><div class="station-art" aria-hidden="true"><img src="assets/painting-qadiya.webp" alt="" decoding="async" loading="lazy" width="900" height="900"></div><div class="station-copy"><span class="station-num">المحطة ٣</span><h2><a href="poem-qadiya/">تلك قضية، ولسا العهد حي</a></h2><p>السؤال مش عني بس.</p><a class="station-read" href="poem-qadiya/">اقرأ النص <span aria-hidden="true">←</span></a></div></article><article class="station" data-station="3"><div class="station-art" aria-hidden="true"><img src="assets/painting-sejn.webp" alt="" decoding="async" loading="lazy" width="900" height="1350"></div><div class="station-copy"><span class="station-num">المحطة ٤</span><h2><a href="poem-sejn/">سجن العيون</a></h2><p>كأني حافظ دوري.. في مسرحية بلا جمهور</p><a class="station-read" href="poem-sejn/">اقرأ النص <span aria-hidden="true">←</span></a></div></article></div><nav class="station-controls" aria-label="اختر محطة"><button type="button" data-stop="0" aria-label="المحطة ١: مولود في الطين"><span>١</span><i></i></button><button type="button" data-stop="1" aria-label="المحطة ٢: لا حياء لمن تنادي"><span>٢</span><i></i></button><button type="button" data-stop="2" aria-label="المحطة ٣: تلك قضية، ولسا العهد حي"><span>٣</span><i></i></button><button type="button" data-stop="3" aria-label="المحطة ٤: سجن العيون"><span>٤</span><i></i></button><span class="station-scroll-note">مرّر لتكمل الرحلة</span></nav></div></section>
+  <section class="mood-sec" id="mood" aria-label="اختر شعورك">
+  <div class="tag">اكتشاف</div>
+  <h2>اختر شعورك</h2>
+  <p class="mood-sub">مش لازم تدوّر على عنوان.<br/>قول إنت حاسس بإيه، والنص هيقابلك.</p>
+  <div class="mood-chips" role="group" aria-label="مشاعر">
+    <button type="button" class="mood-chip" data-mood="خوف" aria-pressed="false">خوف</button>
+    <button type="button" class="mood-chip" data-mood="غربة" aria-pressed="false">غربة</button>
+    <button type="button" class="mood-chip" data-mood="غضب" aria-pressed="false">غضب</button>
+    <button type="button" class="mood-chip" data-mood="سؤال" aria-pressed="false">سؤال</button>
+    <button type="button" class="mood-chip" data-mood="حنين" aria-pressed="false">حنين</button>
+    <button type="button" class="mood-chip" data-mood="سخرية" aria-pressed="false">سخرية</button>
+  </div>
+  <input class="mood-search" id="mood-search" type="search" placeholder="أو اكتب كلمة فاكرها من سطر…" aria-label="ابحث في العناوين والومضات">
+  <div class="mood-results" id="mood-results" aria-live="polite"></div>
+  <div class="daily-flash">
+    <div class="df-label">ومضة اليوم · من الطريق</div>
+    <p class="df-text" id="daily-flash-text"></p>
+    <div class="df-actions">
+      <button type="button" class="df-btn" id="daily-copy">انسخ الومضة</button>
+      <button type="button" class="df-btn" id="daily-card">نزّلها بطاقة</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" tabindex="-1">
 <div class="rule"></div>
 <div class="about-grid">
 <div>
@@ -147,7 +184,8 @@
 <div class="about-text">
 
 <p class="reveal d2" style="font-family:'Amiri',serif;font-size:clamp(.95rem,1.4vw,1.1rem);color:var(--text2);line-height:2.6;font-weight:300;">بكتب عن الخوف من إن تكون نفسك، وانت مش عارفها.<br/>وعن الغربة، من اللي بتحبهم ومن نفسك.</p>
-<p class="reveal d3" style="font-family:'Amiri',serif;font-size:clamp(.95rem,1.4vw,1.1rem);color:var(--text2);line-height:2.6;font-weight:300;margin-top:1.2rem;"><em style="color:var(--text);">ببحث.. ولا بهرب؟</em></p>
+<p class="reveal d3" style="font-family:'Amiri',serif;font-size:clamp(.95rem,1.4vw,1.1rem);color:var(--text2);line-height:2.6;font-weight:300;margin-top:1.2rem;"><em style="color:var(--text);">بدوّر.. ولا بهرب؟</em></p>
+<p class="now-date">آخر مراجعة لهذا القسم: ٢٩ ديسمبر ٢٠٢٦</p>
 
 </div>
 </div>
@@ -160,6 +198,8 @@
         <div class="tag reveal">تواصل</div>
         <h2 class="reveal d1">قولي رأيك</h2>
         <p class="reveal d2">بدور على حد يقرأ فعلاً.</p>
+        <p class="contact-question reveal d2">أنهي سطر فضل معاك بعد ما قفلت الصفحة؟</p>
+        <p class="contact-direct reveal d3">الأسرع: <a href="https://t.me/eila_ain" target="_blank" rel="noopener">تيليجرام</a> أو <a href="mailto:ila.ayn.business@gmail.com">البريد</a>. أو سيب كلمتك في النموذج.</p>
       </div>
       <form class="contact-form reveal d2" action="https://formspree.io/f/mbdzgqva" method="POST" id="contact-form">
         <div class="field"><input type="text" name="name" id="cn" placeholder="x" required><label for="cn">إيه اسمك؟</label></div>
@@ -203,6 +243,17 @@
       <img src="assets/profile.webp" loading="lazy" decoding="async" width="160" height="160" alt="محمد السيد" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:inherit;" />
     </div>
     <p style="font-family:'Amiri',serif;font-size:1rem;color:var(--text2);letter-spacing:.12em;opacity:.8;">محمد السيد</p>
+  </div>
+
+  <div class="letter-draft reveal" aria-label="مسودة رسالة على مهل">
+    <div class="ld-badge">مسودة للمراجعة — ليست وعدًا منشورًا بعد</div>
+    <h3>رسالة على مهل</h3>
+    <p>الصياغة المقترحة: «ومضة واحدة كل جمعة، من الطريق،<br/>وقصيدة لما تكتمل. لا أكثر.»</p>
+    <div class="ld-links">
+      <a href="https://elaayn.substack.com/" target="_blank" rel="noopener">Substack</a>
+      <a href="https://t.me/eila_ain" target="_blank" rel="noopener">تيليجرام</a>
+      <a href="links/">كل الروابط</a>
+    </div>
   </div>
 
   <!-- Business -->
@@ -381,7 +432,7 @@
     </div>
     <div class="poem-sig" id="sig-teen"><div class="sig-name">— محمد السيد</div><div class="sig-label">إلى أين؟</div></div>
   </div>
-  <a class="next-poem" href="#/poem-lahyaa" onclick="event.preventDefault();goTo('poem-lahyaa')">
+  <a class="next-poem" href="poem-lahyaa/">
     <div><div class="next-label">النص التالي</div><div class="next-title">لا حياء لمن تنادي</div></div>
     <div class="next-arrow" aria-hidden="true">←</div>
   </a>
@@ -492,7 +543,7 @@
     </div>
     <div class="poem-sig" id="sig-lahyaa"><div class="sig-name">— محمد السيد</div><div class="sig-label">إلى أين؟</div></div>
   </div>
-  <a class="next-poem" href="#/poem-qadiya" onclick="event.preventDefault();goTo('poem-qadiya')">
+  <a class="next-poem" href="poem-qadiya/">
     <div><div class="next-label">النص التالي</div><div class="next-title">تلك قضية، ولسا العهد حي</div></div>
     <div class="next-arrow" aria-hidden="true">←</div>
   </a>
@@ -646,7 +697,7 @@
     </div>
     <div class="poem-sig" id="sig-qadiya"><div class="sig-name">— محمد السيد</div><div class="sig-label">إلى أين؟</div></div>
   </div>
-  <a class="next-poem" href="#/poem-sejn" onclick="event.preventDefault();goTo('poem-sejn')">
+  <a class="next-poem" href="poem-sejn/">
     <div><div class="next-label">النص التالي</div><div class="next-title">سجن العيون</div></div>
     <div class="next-arrow" aria-hidden="true">←</div>
   </a>
@@ -749,7 +800,7 @@
     </div>
     <div class="poem-sig" id="sig-sejn"><div class="sig-name">— محمد السيد</div><div class="sig-label">إلى أين؟</div></div>
   </div>
-  <a class="next-poem" href="#/poem-teen" onclick="event.preventDefault();goTo('poem-teen')">
+  <a class="next-poem" href="poem-teen/">
     <div><div class="next-label">العودة للأول</div><div class="next-title">مولود في الطين</div></div>
     <div class="next-arrow" aria-hidden="true">←</div>
   </a>
@@ -772,11 +823,12 @@
   </button>
 </div>
 
-<script src="poems-data.js?v=20261227-sejn-chain"></script>
-<script src="hero-animation.js?v=20261124-hero-snap"></script>
-<script src="app.js?v=20261207-poem-sejn"></script>
-<script src="experiment.js?v=20261124-boundary-tolerance"></script>
-<script src="letter-fonts.js"></script>
+<script src="poems-data.js?v=20261229-alt"></script>
+<script src="hero-animation.js?v=20261229-alt"></script>
+<script src="app.js?v=20261229-alt"></script>
+<script src="experiment.js?v=20261229-alt"></script>
+<script src="letter-fonts.js?v=20261229-alt"></script>
+<script src="alt.js?v=20261229-557956" defer></script>
 
 <!-- تلميح الوضع الليلي -->
 <div id="theme-hint">نوصي بالوضع الليلي لأفضل تجربة</div>
