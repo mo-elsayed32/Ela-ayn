@@ -349,3 +349,40 @@ input, textarea { cursor: text !important; }
   .mood-results .mood-card,.daily-flash .df-text{animation:none}
   .mc-card-btn:hover,.df-btn:hover{transform:none}
 }
+
+/* زر تنزيل أيقوني: الرمز وحده، والتسمية تخرج منه عند المرور أو التركيز */
+.ia-dl{
+  position:relative;overflow:visible;width:44px;height:44px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  color:var(--gold);background:transparent;border:1px solid rgba(184,157,106,.55);cursor:pointer;
+  transition:color .35s ease,border-color .35s ease,transform .35s cubic-bezier(.19,1,.22,1),box-shadow .35s ease,background .35s ease;
+}
+.ia-dl svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.19,1,.22,1)}
+.ia-dl::after{display:none}
+.ia-dl:hover,.ia-dl:focus-visible{
+  color:#f5ecd8;border-color:rgba(212,175,55,.9);outline:none;
+  background:rgba(212,175,55,.08);transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(212,175,55,.12);
+}
+.ia-dl:hover svg,.ia-dl:focus-visible svg{transform:translateY(2px)}
+.ia-dl:active{transform:translateY(0) scale(.96)}
+.ia-tip{
+  position:absolute;bottom:calc(100% + 11px);left:50%;z-index:40;
+  transform:translate(-50%,5px) scale(.96);opacity:0;pointer-events:none;
+  background:#171208;color:#f5ecd8;border:1px solid rgba(212,175,55,.65);border-radius:2px;
+  padding:.38rem .75rem;font-family:'Tajawal',sans-serif;font-size:.8rem;letter-spacing:.02em;
+  white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  transition:opacity .35s ease,transform .45s cubic-bezier(.19,1,.22,1);
+}
+.ia-tip::after{
+  content:"";position:absolute;top:100%;left:50%;width:8px;height:8px;background:#171208;
+  border-right:1px solid rgba(212,175,55,.65);border-bottom:1px solid rgba(212,175,55,.65);
+  transform:translate(-50%,-4px) rotate(45deg);
+}
+.ia-dl:hover .ia-tip,.ia-dl:focus-visible .ia-tip{opacity:1;transform:translate(-50%,0) scale(1)}
+.flash-copy.ia-dl{margin-top:1.1rem}
+@media (prefers-reduced-motion:reduce){
+  .ia-dl,.ia-dl svg,.ia-tip{transition:none!important}
+  .ia-dl:hover,.ia-dl:focus-visible{transform:none}
+  .ia-dl:hover svg,.ia-dl:focus-visible svg{transform:none}
+}

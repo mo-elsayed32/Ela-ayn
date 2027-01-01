@@ -48,9 +48,15 @@
     'background:linear-gradient(105deg,transparent,rgba(255,248,225,.55),transparent);',
     'transform:skewX(-18deg);transition:left .65s ease}',
     '#verse-bar button.primary:hover::after{left:115%}',
+
+    '#verse-bar button.ia-dl{position:relative;overflow:visible;width:48px;height:48px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}',
+    '#verse-bar button.ia-dl svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+    '#verse-bar .ia-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,5px) scale(.96);background:#171208;color:#f5ecd8;border:1px solid rgba(212,175,55,.65);border-radius:2px;padding:.38rem .75rem;font-family:Tajawal,system-ui,sans-serif;font-size:.8rem;font-weight:400;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.5);transition:opacity .35s ease,transform .45s cubic-bezier(.19,1,.22,1);z-index:70}',
+    '#verse-bar .ia-tip::after{content:"";position:absolute;top:100%;left:50%;width:8px;height:8px;background:#171208;border-right:1px solid rgba(212,175,55,.65);border-bottom:1px solid rgba(212,175,55,.65);transform:translate(-50%,-4px) rotate(45deg)}',
+    '#verse-bar button.ia-dl:hover .ia-tip,#verse-bar button.ia-dl:focus-visible .ia-tip{opacity:1;transform:translate(-50%,0) scale(1)}',
     '@media (prefers-reduced-motion:reduce){',
     '.verse-line,.verse-line::before,.verse-line::after,#verse-bar,#verse-bar button{transition:none!important}',
-    '#verse-bar .vb-count.pop{animation:none}#verse-bar button.primary::after{display:none}}'
+    '#verse-bar .vb-count.pop{animation:none}#verse-bar button.primary::after{display:none}#verse-bar .ia-tip{transition:none}}'
   ].join('');
   document.head.appendChild(style);
 
@@ -75,7 +81,7 @@
   var bar = document.createElement('div');
   bar.id = 'verse-bar';
   bar.innerHTML = '<span class="vb-count" aria-live="polite"></span>' +
-    '<button type="button" class="primary" id="vb-card">نزّلها بطاقة</button>' +
+    '<button type="button" class="primary ia-dl" id="vb-card" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>' +
     '<button type="button" id="vb-copy">انسخ الأبيات</button>' +
     '<button type="button" id="vb-clear">امسح الاختيار</button>';
   document.body.appendChild(bar);

@@ -48,7 +48,7 @@
       '<div class="mc-kicker"><span>' + esc(p.station) + '</span><span class="mc-rule"></span><span>' + esc(p.moods.join(' / ')) + '</span></div>' +
       '<p class="mc-lines">' + p.verse.map(esc).join('<br>') + '</p>' +
       '<div class="mc-foot"><a class="mc-attr" href="' + p.slug + '/">من «' + esc(p.title) + '»</a>' +
-      '<button type="button" class="mc-card-btn" data-poem-card="' + i + '">نزّلها بطاقة</button>' +
+      '<button type="button" class="mc-card-btn ia-dl" data-poem-card="' + i + '" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>' +
       '<a class="mc-go" href="' + p.slug + '/" aria-label="اقرأ ' + esc(p.title) + '">←</a></div>' +
       '<span class="mc-index" aria-hidden="true">' + esc(p.num) + '</span></article>';
   }
@@ -57,7 +57,7 @@
     return '<article class="mood-card flash ' + v + '">' +
       '<div class="mc-kicker"><span>ومضة من الطريق</span><span class="mc-rule"></span></div>' +
       '<p class="mc-lines">' + item.lines.map(esc).join('<br>') + '</p>' +
-      '<div class="mc-foot"><button type="button" class="mc-card-btn" data-flash-card="' + item.idx + '">نزّلها بطاقة</button></div></article>';
+      '<div class="mc-foot"><button type="button" class="mc-card-btn ia-dl" data-flash-card="' + item.idx + '" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button></div></article>';
   }
 
   function render() {
