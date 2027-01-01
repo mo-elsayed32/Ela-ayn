@@ -23,6 +23,8 @@
     '.verse-line.sel::before{transform:scaleX(1)}',
     '.verse-line.sel::after{transform:translateY(-50%) rotate(45deg) scale(1)}',
     '.verse-line:focus-visible{outline:1px solid rgba(212,175,55,.7);outline-offset:2px}',
+    'body.reveal-on .verse-line{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .9s ease,transform 1s cubic-bezier(.19,1,.22,1),filter .9s ease,color .35s ease;transition-delay:var(--rd,0s)}',
+    'body.reveal-on .verse-line.in{opacity:1;transform:none;filter:blur(0)}',
     '#verse-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:.65rem;',
     'justify-content:center;align-items:center;flex-wrap:wrap;',
     'padding:.95rem 1rem calc(.95rem + env(safe-area-inset-bottom));',
@@ -56,6 +58,7 @@
     '#verse-bar button.ia-dl:hover .ia-tip,#verse-bar button.ia-dl:focus-visible .ia-tip{opacity:1;transform:translate(-50%,0) scale(1)}',
     '@media (prefers-reduced-motion:reduce){',
     '.verse-line,.verse-line::before,.verse-line::after,#verse-bar,#verse-bar button{transition:none!important}',
+    'body.reveal-on .verse-line{opacity:1;transform:none;filter:none;transition:none}',
     '#verse-bar .vb-count.pop{animation:none}#verse-bar button.primary::after{display:none}#verse-bar .ia-tip{transition:none}}'
   ].join('');
   document.head.appendChild(style);
@@ -77,6 +80,23 @@
       p.appendChild(span);
     });
   });
+
+  /* ظهور الأبيات بيت بيت مع الاسكرول، بتتابع هادئ داخل كل مقطع */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.body.classList.add('reveal-on');
+    document.querySelectorAll('main > p:not([class])').forEach(function (p) {
+      p.querySelectorAll('.verse-line').forEach(function (el, i) {
+        el.style.setProperty('--rd', (i * 0.14) + 's');
+      });
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.verse-line').forEach(function (el) { io.observe(el); });
+  }
 
   var bar = document.createElement('div');
   bar.id = 'verse-bar';
