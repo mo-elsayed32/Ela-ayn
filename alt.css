@@ -302,3 +302,8 @@ input, textarea { cursor: text !important; }
   .mood-card.v2 .mc-lines, .mood-card.v2 .mc-kicker, .mood-card.v2 .mc-foot { max-width: 100%; }
   .mood-results::before { inset-inline-start: 1.1rem; }
 }
+
+/* زر تنزيل البطاقة على كروت الومضات والأبيات */
+.mc-card-btn{font-family:Tahoma,sans-serif;font-size:.78rem;color:var(--gold,#b89d6a);background:transparent;border:1px solid rgba(184,157,106,.45);border-radius:999px;padding:.4rem 1rem;cursor:pointer}
+.mc-card-btn:hover,.mc-card-btn:focus-visible{border-color:var(--gold,#b89d6a);outline:none}
+.mood-card.flash .mc-foot{justify-content:center}
