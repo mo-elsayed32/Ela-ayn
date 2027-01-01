@@ -429,7 +429,7 @@ input, textarea { cursor: text !important; }
 .has-continuation.is-open .mc-cont-rule i{transform:rotate(45deg) scale(1)}
 .mc-cont-inner p{
   font-family:'Amiri',serif;font-size:clamp(1.05rem,2.3vw,1.28rem);
-  line-height:2.15;color:var(--text2);margin:0 0 .35rem;text-align:center;
+  line-height:2.15;color:#f8ecd7;margin:0 0 .35rem;text-align:center;
   opacity:0;transform:translateY(14px);
   transition:opacity .6s ease,transform .7s cubic-bezier(.19,1,.22,1);
 }
@@ -439,7 +439,60 @@ input, textarea { cursor: text !important; }
 .has-continuation.is-open .mc-cont-inner p:nth-of-type(3){transition-delay:.28s}
 .has-continuation.is-open .mc-cont-inner p:nth-of-type(4){transition-delay:.36s}
 .has-continuation.is-open .mc-cont-inner p:nth-of-type(5){transition-delay:.44s}
+[data-theme="light"] .mc-cont-inner p{color:#7c5a24}
 @media (prefers-reduced-motion:reduce){
   .mc-continuation,.mc-cont-inner p,.mc-expand svg,.mc-expand::after,.mc-cont-rule i{transition:none!important}
   .mc-cont-inner p{opacity:1;transform:none}
+}
+
+/* ── خلفيات كروت القصائد: معاملة خاصة لكل محطة ──
+   البؤرة على وجه اللوحة، وتظليل يحمي النص، وريش يذوب في الكارت.
+   التكوينات v1–v4 تبقى، والمعاملة تتبع القصيدة لا موضعها. */
+.mood-card.poem-line > * { position: relative; z-index: 2; }
+.mood-card.poem-line::before { /* طبقة حماية النص فوق اللوحة */
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit;
+}
+/* ١ مولود في الطين: الجناحان والوجه لأعلى، توهج طيني من أسفل */
+.mood-card.poem-teen::after{
+  background-position:center 14%; opacity:.52; filter:saturate(.96) brightness(1.02) sepia(.12);
+  -webkit-mask-image:radial-gradient(ellipse 105% 96% at 50% 30%,#000 52%,transparent 98%);
+          mask-image:radial-gradient(ellipse 105% 96% at 50% 30%,#000 52%,transparent 98%);
+}
+.mood-card.poem-teen::before{
+  background:linear-gradient(to top,rgba(16,11,6,.88) 8%,rgba(16,11,6,.42) 46%,transparent 78%),
+             radial-gradient(ellipse 80% 55% at 50% 108%,rgba(176,132,62,.28),transparent 70%);
+}
+/* ٢ لا حياء لمن تنادي: الشارع والظلال، جوانب معتمة ووجه في المنتصف */
+.mood-card.poem-lahyaa::after{
+  background-position:center 20%; opacity:.5; filter:saturate(.88) brightness(.96) contrast(1.06);
+  -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 99%);
+          mask-image:linear-gradient(to bottom,#000 62%,transparent 99%);
+}
+.mood-card.poem-lahyaa::before{
+  background:linear-gradient(to top,rgba(9,10,9,.92) 10%,rgba(9,10,9,.48) 50%,transparent 82%),
+             linear-gradient(to left,rgba(9,10,9,.72),transparent 34%,transparent 66%,rgba(9,10,9,.72));
+}
+/* ٣ تلك قضية: البيت المرسوم والطفل يسارًا، دفء من جهة الحائط */
+.mood-card.poem-qadiya::after{
+  background-position:24% 42%; opacity:.54; filter:saturate(.94) brightness(1.0);
+  -webkit-mask-image:radial-gradient(ellipse 100% 100% at 34% 46%,#000 50%,transparent 97%);
+          mask-image:radial-gradient(ellipse 100% 100% at 34% 46%,#000 50%,transparent 97%);
+}
+.mood-card.poem-qadiya::before{
+  background:linear-gradient(to top,rgba(15,11,7,.9) 8%,rgba(15,11,7,.44) 48%,transparent 80%),
+             radial-gradient(ellipse 62% 70% at 12% 42%,rgba(198,150,74,.22),transparent 72%);
+}
+/* ٤ سجن العيون: المسرح والمقاعد، بقعة ضوء من أعلى وظلمة أعمق */
+.mood-card.poem-sejn::after{
+  background-position:42% 26%; opacity:.44; filter:saturate(.9) brightness(.94);
+  -webkit-mask-image:radial-gradient(ellipse 92% 96% at 46% 34%,#000 46%,transparent 97%);
+          mask-image:radial-gradient(ellipse 92% 96% at 46% 34%,#000 46%,transparent 97%);
+}
+.mood-card.poem-sejn::before{
+  background:linear-gradient(to top,rgba(12,8,7,.94) 12%,rgba(12,8,7,.52) 54%,transparent 84%),
+             radial-gradient(ellipse 55% 42% at 52% -6%,rgba(224,178,96,.26),transparent 70%);
+}
+[data-theme="light"] .mood-card.poem-line::before{opacity:.55}
+@media (prefers-reduced-motion:reduce){
+  .mood-card.poem-line::after{transition:none}
 }
