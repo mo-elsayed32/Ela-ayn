@@ -2,7 +2,8 @@
    كومبوزيشنات: «إلى أين؟» الأصلي، «المحطة» لوحة كاملة، «الظرف» رسالة
    مختومة، «الهمس» فراغ وعلامة، «المخطوطة» هوامش ومسطرة، «البيت الواحد».
    معاينة بمصغّرات ومقاسات (بوست/ستوري/مربع) ومشاركة ونسخ وتنزيل،
-   والحركة تسكن مع تقليل الحركة. التكملة بلون سكّري مكسور للأبيض. */
+   والحركة تسكن مع تقليل الحركة. التكملة بلون سكّري مكسور للأبيض.
+   «البيت الواحد» لبيت واحد حرفيًا أو ومضة صغيرة فقط. */
 (function () {
   'use strict';
   var base = document.currentScript && document.currentScript.src
@@ -99,9 +100,14 @@
   }
 
   /* render(compId, sizeId) -> canvas ; thumb(compId) -> dataURL صغيرة */
-  function showPreview(render, thumb, filenameBase) {
+  function showPreview(render, thumb, filenameBase, comps) {
+    comps = comps && comps.length ? comps : COMPS;
     var saved = prefs();
-    var current = COMPS.some(function (c) { return c.id === saved.comp; }) ? saved.comp : 'ilaayn';
+    /* لو آخر اختيار كان «البيت الواحد» والنص أطول من حدّه، نرجع للأصلي
+       في هذه المعاينة فقط، ونحتفظ بالتفضيل لما ييجي بيت/ومضة صغيرة. */
+    var forcedFallback = saved.comp === 'verse' &&
+      !comps.some(function (c) { return c.id === 'verse'; });
+    var current = comps.some(function (c) { return c.id === saved.comp; }) ? saved.comp : 'ilaayn';
     var size = SIZES.some(function (s) { return s.id === saved.size; }) ? saved.size : 'post';
     var cache = {};
     function dataUrl() {
@@ -109,7 +115,7 @@
       if (!cache[key]) cache[key] = render(current, size).toDataURL('image/png');
       return cache[key];
     }
-    function compLabel() { return COMPS.filter(function (c) { return c.id === current; })[0].label; }
+    function compLabel() { return comps.filter(function (c) { return c.id === current; })[0].label; }
     function sizeObj() { return SIZES.filter(function (s) { return s.id === size; })[0]; }
 
     var ov = document.createElement('div');
@@ -127,7 +133,7 @@
       '</div>' +
       '<p class="ia-cap" aria-live="polite"></p>' +
       '<div class="ia-thumbs" role="group" aria-label="اختر تكوين البطاقة">' +
-      COMPS.map(function (c) {
+      comps.map(function (c) {
         return '<button type="button" class="ia-thumb" data-comp="' + c.id +
           '" aria-pressed="' + (c.id === current) + '"><img alt="" src="' + thumb(c.id) + '">' +
           c.label + '</button>';
@@ -171,12 +177,13 @@
         img.classList.remove('swap-l', 'swap-r');
       }, 200);
       setCap();
-      savePrefs({ comp: current, size: size });
+      savePrefs({ comp: forcedFallback ? saved.comp : current, size: size });
     }
     function setComp(id) {
-      if (id === current) return;
-      var from = COMPS.findIndex(function (c) { return c.id === current; });
-      var to = COMPS.findIndex(function (c) { return c.id === id; });
+      if (id === current || !comps.some(function (c) { return c.id === id; })) return;
+      forcedFallback = false;
+      var from = comps.findIndex(function (c) { return c.id === current; });
+      var to = comps.findIndex(function (c) { return c.id === id; });
       current = id;
       ov.querySelectorAll('.ia-thumb').forEach(function (b) {
         var on = b.getAttribute('data-comp') === current;
@@ -186,8 +193,8 @@
       swap(to > from ? 1 : -1);
     }
     function step(d) {
-      var i = COMPS.findIndex(function (c) { return c.id === current; });
-      setComp(COMPS[(i + d + COMPS.length) % COMPS.length].id);
+      var i = comps.findIndex(function (c) { return c.id === current; });
+      setComp(comps[(i + d + comps.length) % comps.length].id);
     }
     function feedback(btn, text) {
       var old = btn.textContent;
@@ -274,6 +281,21 @@
     if (!lines.length) return;
     var splitAt = (typeof opts.splitAt === 'number' && opts.splitAt > 0 && opts.splitAt < lines.length)
       ? opts.splitAt : lines.length;
+    /* «البيت الواحد» حرفيًا: بيت واحد من قصيدة (verseCount من موضع
+       الاختيار؛ بيت الاكتشاف شطران)، أو ومضة صغيرة: حتى ٤ أسطر
+       و١٢٠ حرفًا و٢٠ كلمة — وده يشمل أغلب الومضات، ويستبعد الطويلة
+       والموسّعة بتكملتها. غير كده التكوين يختفي من المعاينة أصلًا. */
+    function verseCompAllowed() {
+      if (typeof opts.verseCount === 'number') return opts.verseCount === 1;
+      if (opts.title) return lines.length <= 2;
+      var text = lines.join(' ');
+      return lines.length <= 4 && text.length <= 120 &&
+        text.split(/\s+/).filter(Boolean).length <= 20;
+    }
+    function availableComps() {
+      return verseCompAllowed() ? COMPS
+        : COMPS.filter(function (c) { return c.id !== 'verse'; });
+    }
     var W = 1080, H = 1350;
     var kicker = opts.title ? 'من «' + opts.title + '»' : 'ومضة من الطريق';
 
@@ -582,7 +604,7 @@
           return t.toDataURL('image/jpeg', .82);
         }
         var nameBase = (opts.filename || 'ila-ayn-card.png').replace(/\.png$/i, '');
-        showPreview(render, thumb, nameBase);
+        showPreview(render, thumb, nameBase, availableComps());
       };
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
     }

@@ -151,7 +151,7 @@
     var pb = e.target.closest('[data-poem-card]');
     if (pb && window.IlaAynCard) {
       var p = POEMS[+pb.getAttribute('data-poem-card')];
-      window.IlaAynCard(p.verse, { title: p.title, filename: 'ila-ayn-' + p.slug + '.png' });
+      window.IlaAynCard(p.verse, { title: p.title, filename: 'ila-ayn-' + p.slug + '.png', verseCount: 1 });
     }
   });
   /* بطاقة ومضة الظرف */

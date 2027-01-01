@@ -135,7 +135,7 @@
   document.getElementById('vb-card').addEventListener('click', function () {
     if (window.IlaAynCard) {
       window.IlaAynCard(selected.map(function (el) { return el.textContent; }),
-        { title: title.trim(), filename: 'ila-ayn-abyat.png' });
+        { title: title.trim(), filename: 'ila-ayn-abyat.png', verseCount: selected.length });
     }
   });
   document.getElementById('vb-copy').addEventListener('click', function () {
