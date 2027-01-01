@@ -34,7 +34,7 @@
 <link rel="preload" as="image" href="assets/hero-calligraphy.jpg">
 <link rel="stylesheet" href="style.css?v=20261229-alt">
 <link rel="stylesheet" href="experiment.css?v=20261229-alt">
-<link rel="stylesheet" href="alt.css?v=20270101-card2">
+<link rel="stylesheet" href="alt.css?v=20270101-card3">
 <meta name="author" content="محمد السيد">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -125,7 +125,7 @@
     <p class="df-text" id="daily-flash-text"></p>
     <div class="df-actions">
       <button type="button" class="df-btn" id="daily-copy">انسخ الومضة</button>
-      <button type="button" class="df-btn" id="daily-card">نزّلها بطاقة</button>
+      <button type="button" class="df-btn ia-dl" id="daily-card" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>
     </div>
   </div>
 </section>
@@ -818,7 +818,7 @@
   <button type="button" id="flash-close" aria-label="إغلاق الومضة">✕</button>
   <div class="flash-label">ملاحظات من دفتر الطريق</div>
   <div class="flash-text" id="flash-text"></div>
-  <button type="button" class="flash-copy" id="flash-card-btn" title="نزّلها بطاقة" aria-label="نزّل الومضة بطاقة">نزّلها بطاقة</button>
+  <button type="button" class="flash-copy ia-dl" id="flash-card-btn" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>
   <button type="button" class="flash-copy" onclick="copyFlashText()" title="نسخ" aria-label="نسخ الومضة">
     <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
   </button>
@@ -829,8 +829,8 @@
 <script src="app.js?v=20261229-alt"></script>
 <script src="experiment.js?v=20261229-alt"></script>
 <script src="letter-fonts.js?v=20261229-alt"></script>
-<script src="card.js?v=20270101-card2" defer></script>
-<script src="alt.js?v=20270101-card2" defer></script>
+<script src="card.js?v=20270101-card3" defer></script>
+<script src="alt.js?v=20270101-card3" defer></script>
 
 <!-- تلميح الوضع الليلي -->
 <div id="theme-hint">نوصي بالوضع الليلي لأفضل تجربة</div>
