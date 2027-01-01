@@ -132,6 +132,8 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
+/* standalone poem redirect: أُلغي عرض القصيدة داخل الرحلة، الصفحة المستقلة هي الأصل */
+(function(){var m=location.hash.match(/^#\/?(poem-(?:teen|lahyaa|qadiya|sejn))/);if(m)location.replace(m[1]+'/');})();
 function pageFromHash() {
   const candidate = window.location.hash.replace(/^#\/?/, '').split(/[?&]/)[0];
   return VALID_PAGES.has(candidate) ? candidate : 'home';
@@ -146,6 +148,7 @@ function setPageTitle(page) {
 }
 
 function goTo(page, options = {}) {
+  if(page!=='home'&&VALID_PAGES.has(page)){location.href=page+'/';return;}
   if (page !== 'home' && typeof finishHeroEntrance === 'function') finishHeroEntrance();
   if (!VALID_PAGES.has(page)) return;
   if(page!=='home')stopSnapCycle();
@@ -805,17 +808,29 @@ function runIntro() {
   const typer     = document.getElementById('intro-typewriter');
   const skipBtn   = document.getElementById('intro-skip');
   let introDone = false;
+  // المقدمة مرة واحدة كل يوم حسب تاريخ جهاز الزائر المحلي
+  const now = new Date();
+  const todayKey = now.getFullYear() + '-' +
+    String(now.getMonth() + 1).padStart(2, '0') + '-' +
+    String(now.getDate()).padStart(2, '0');
   function finishIntro(fast) {
     if (introDone) return; introDone = true;
-    try { localStorage.setItem('ilayna-intro-seen', '1'); } catch (e) {}
+    try { localStorage.setItem('ilayna-intro-seen-date', todayKey); } catch (e) {}
     overlay.style.transition = 'opacity ' + (fast ? 250 : 1100) + 'ms cubic-bezier(.4,0,.2,1)';
     overlay.style.opacity = '0';
     setTimeout(() => { overlay.style.display = 'none'; playHeroEntrance(); }, fast ? 260 : 1100);
   }
-  // العائد أو من يفضّل تقليل الحركة: لا مقدمة كاملة كل مرة
-  let seenIntro = false;
-  try { seenIntro = localStorage.getItem('ilayna-intro-seen') === '1'; } catch (e) {}
-  if (seenIntro || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // زر «ابدأ من الأول» في آخر الرئيسية: إعادة فتح صريحة بالمقدمة
+  let forceIntro = false;
+  try {
+    forceIntro = sessionStorage.getItem('ilayna-intro-force') === '1';
+    if (forceIntro) sessionStorage.removeItem('ilayna-intro-force');
+  } catch (e) {}
+  if (forceIntro) window.scrollTo(0, 0);
+  // من شافها النهاردة أو يفضّل تقليل الحركة: لا مقدمة كاملة
+  let seenIntroToday = false;
+  try { seenIntroToday = localStorage.getItem('ilayna-intro-seen-date') === todayKey; } catch (e) {}
+  if (!forceIntro && (seenIntroToday || matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     overlay.style.display = 'none';
     if (typeof finishHeroEntrance === 'function') finishHeroEntrance();
     return;
@@ -1629,6 +1644,11 @@ initPaintings();
 initFlash();
 setNav('home');
 initReveals();
+const replayIntroBtn = document.getElementById('replay-intro');
+if (replayIntroBtn) replayIntroBtn.addEventListener('click', () => {
+  try { sessionStorage.setItem('ilayna-intro-force', '1'); } catch (e) {}
+  window.location.href = window.location.pathname;
+});
 if (pageFromHash() === 'home') runIntro();
 else finishHeroEntrance();
 const initialPage = pageFromHash();
