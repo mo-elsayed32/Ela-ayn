@@ -31,6 +31,17 @@
     return (typeof flashTexts !== 'undefined' ? flashTexts : [])
       .map(flashLines).filter(function (l) { return l.length; });
   }
+  /* الومضة الموسّعة: الاقتباس في الكارت، والتكملة كاملة من مصدرها حرفيًا */
+  function flashDetail(idx) {
+    var entry = (typeof flashTexts !== 'undefined' ? flashTexts : [])[idx];
+    return (Array.isArray(entry) && entry[0] && entry[0].expanded && entry[0].detail)
+      ? entry[0].detail : '';
+  }
+  function flashFullLines(idx) {
+    var lines = allFlashes()[idx] || [];
+    var detail = flashDetail(idx);
+    return detail ? lines.concat(detail.split('\n')) : lines;
+  }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -54,11 +65,30 @@
   }
   function flashCard(item, i) {
     var v = 'f' + ((i % 3) + 1);
-    return '<article class="mood-card flash ' + v + '">' +
-      '<div class="mc-kicker"><span>ومضة من الطريق</span><span class="mc-rule"></span></div>' +
+    var dl = '<button type="button" class="mc-card-btn ia-dl" data-flash-card="' + item.idx + '" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>';
+    if (!item.detail) {
+      return '<article class="mood-card flash ' + v + '">' +
+        '<div class="mc-kicker"><span>ومضة من الطريق</span><span class="mc-rule"></span></div>' +
+        '<p class="mc-lines">' + item.lines.map(esc).join('<br>') + '</p>' +
+        '<div class="mc-foot">' + dl + '</div></article>';
+    }
+    var cid = 'flash-continuation-' + item.idx;
+    var paras = item.detail.split('\n').map(function (line) {
+      return '<p>' + esc(line) + '</p>';
+    }).join('');
+    return '<article class="mood-card flash has-continuation ' + v + '">' +
+      '<div class="mc-kicker"><span>ومضة من الطريق</span><span class="mc-rule"></span>' +
+      '<span class="mc-cont-badge">لها تكملة</span></div>' +
       '<p class="mc-lines">' + item.lines.map(esc).join('<br>') + '</p>' +
-      '<div class="mc-foot"><button type="button" class="mc-card-btn ia-dl" data-flash-card="' + item.idx + '" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button></div></article>';
+      '<div class="mc-continuation" id="' + cid + '" aria-hidden="true"><div class="mc-cont-inner">' +
+      '<span class="mc-cont-rule" aria-hidden="true"><i></i></span>' + paras + '</div></div>' +
+      '<div class="mc-foot mc-foot-cont">' +
+      '<button type="button" class="mc-expand" data-flash-expand aria-expanded="false" aria-controls="' + cid + '">' +
+      '<span class="mc-expand-label">اقرأ التكملة</span>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg></button>' +
+      dl + '</div></article>';
   }
+
 
   function render() {
     if (!resultsEl) return;
@@ -71,9 +101,9 @@
     });
     html += poems.map(poemCard).join('');
     var words = activeMood ? (MOOD_WORDS[activeMood] || []) : [];
-    var flashes = allFlashes().map(function (lines, idx) { return { lines: lines, idx: idx }; })
+    var flashes = allFlashes().map(function (lines, idx) { return { lines: lines, idx: idx, detail: flashDetail(idx) }; })
       .filter(function (item) {
-      var text = item.lines.join(' ');
+      var text = item.lines.join(' ') + ' ' + item.detail;
       if (activeMood && !words.some(function (w) { return text.indexOf(w) !== -1; })) return false;
       if (q && text.indexOf(q) === -1) return false;
       return true;
@@ -100,9 +130,21 @@
 
   /* بطاقة لأي ومضة أو بيت ظاهر في كروت الاكتشاف */
   if (resultsEl) resultsEl.addEventListener('click', function (e) {
+    var xb = e.target.closest('[data-flash-expand]');
+    if (xb) {
+      var card = xb.closest('.has-continuation');
+      var region = card && card.querySelector('.mc-continuation');
+      if (card && region) {
+        var open = card.classList.toggle('is-open');
+        xb.setAttribute('aria-expanded', open ? 'true' : 'false');
+        region.setAttribute('aria-hidden', open ? 'false' : 'true');
+        xb.querySelector('.mc-expand-label').textContent = open ? 'اطوِ التكملة' : 'اقرأ التكملة';
+      }
+      return;
+    }
     var fb = e.target.closest('[data-flash-card]');
     if (fb && window.IlaAynCard) {
-      window.IlaAynCard(allFlashes()[+fb.getAttribute('data-flash-card')], { filename: 'ila-ayn-wamda.png' });
+      window.IlaAynCard(flashFullLines(+fb.getAttribute('data-flash-card')), { filename: 'ila-ayn-wamda.png' });
       return;
     }
     var pb = e.target.closest('[data-poem-card]');
