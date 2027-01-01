@@ -108,10 +108,28 @@
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
 
-    function draw(calligraphy, logo) {
+    function draw(calligraphy, logo, plate) {
       var g = x.createRadialGradient(W/2, 180, 60, W/2, 180, 900);
       g.addColorStop(0, '#241c12'); g.addColorStop(.55, '#14110e'); g.addColorStop(1, '#0b0908');
       x.fillStyle = g; x.fillRect(0, 0, W, H);
+      /* لمسة خلفية محسوبة: لوحة القصيدة بشفافية، أو «؟» همس للومضة */
+      if (plate) {
+        var sc = Math.max(W / plate.width, H / plate.height);
+        var pw = plate.width * sc, ph = plate.height * sc;
+        x.save(); x.globalAlpha = .16;
+        x.drawImage(plate, (W - pw) / 2, (H - ph) / 2, pw, ph);
+        x.restore();
+        var shade = x.createRadialGradient(W/2, H/2, H * .18, W/2, H/2, H * .72);
+        shade.addColorStop(0, 'rgba(11,9,8,.62)');
+        shade.addColorStop(1, 'rgba(11,9,8,.88)');
+        x.fillStyle = shade; x.fillRect(0, 0, W, H);
+      } else {
+        x.save();
+        x.font = '400 720px Amiri, serif'; x.textAlign = 'center';
+        x.fillStyle = 'rgba(212,175,55,.04)';
+        x.fillText('؟', W * .82, H * .78);
+        x.restore();
+      }
       x.strokeStyle = 'rgba(184,157,106,.5)'; x.lineWidth = 2;
       x.strokeRect(44, 44, W - 88, H - 88);
       x.strokeStyle = 'rgba(184,157,106,.22)'; x.lineWidth = 1;
@@ -165,15 +183,19 @@
       showPreview(c.toDataURL('image/png'), opts.filename || 'ila-ayn-card.png');
     }
 
-    var cal = new Image(), lgImg = new Image(), pending = 2;
+    var PLATES = { 'مولود في الطين': 'painting-teen.webp', 'لا حياء لمن تنادي': 'painting-lahyaa.webp',
+      'تلك قضية، ولسا العهد حي': 'painting-qadiya.webp', 'سجن العيون': 'painting-sejn.webp' };
+    var cal = new Image(), lgImg = new Image(), plateImg = new Image(), pending = 3;
     function ready() {
       if (--pending > 0) return;
-      var go = function () { draw(cal.naturalWidth ? cal : null, lgImg.naturalWidth ? lgImg : null); };
+      var go = function () { draw(cal.naturalWidth ? cal : null, lgImg.naturalWidth ? lgImg : null, plateImg.naturalWidth ? plateImg : null); };
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
     }
     cal.onload = cal.onerror = ready;
     lgImg.onload = lgImg.onerror = ready;
+    plateImg.onload = plateImg.onerror = ready;
     cal.src = base + 'assets/hero-calligraphy.jpg';
     lgImg.src = base + 'assets/navbar-logo-dark.png';
+    if (PLATES[opts.title]) plateImg.src = base + 'assets/' + PLATES[opts.title]; else ready();
   };
 })();
