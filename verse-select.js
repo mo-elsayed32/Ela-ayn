@@ -9,7 +9,7 @@
 
   var style = document.createElement('style');
   style.textContent = [
-    '.verse-line{position:relative;display:block;cursor:pointer;padding:.06rem 1.5rem .06rem .7rem;',
+    '.verse-line{position:relative;display:block;width:fit-content;max-width:100%;margin-inline:auto;cursor:pointer;padding:.06rem 1.5rem .06rem .7rem;',
     'border-radius:3px;transition:color .35s ease}',
     '.verse-line::before{content:"";position:absolute;inset:0;border-radius:3px;',
     'background:linear-gradient(to left,rgba(212,175,55,.20),rgba(212,175,55,.05) 70%,transparent);',
