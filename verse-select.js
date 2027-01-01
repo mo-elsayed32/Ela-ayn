@@ -1,20 +1,57 @@
 /* اختيار أبيات في صفحات القصائد: دوس على أي بيت أو مجموعة أبيات،
-   وبعدين نزّلها بطاقة ذهبية أو انسخها. النص حرفيًا كما هو. */
+   وبعدين نزّلها بطاقة ذهبية أو انسخها. النص حرفيًا كما هو.
+   نظام الحركة: مسح ذهبي عند الاختيار، معيّن يظهر، شريط يصعد بنابض،
+   وعداد ينبض — وكلها تسكن مع تقليل الحركة. */
 (function () {
   'use strict';
   var title = (document.querySelector('h1') || {}).textContent || '';
   var selected = [];
 
   var style = document.createElement('style');
-  style.textContent =
-    '.verse-line{display:block;cursor:pointer;border-radius:8px;padding:.05rem .6rem;transition:background .2s,color .2s}' +
-    '.verse-line:hover{background:rgba(184,157,106,.12)}' +
-    '.verse-line.sel{background:rgba(184,157,106,.22);color:#f0e6d2;box-shadow:inset 0 0 0 1px rgba(212,175,55,.55)}' +
-    '#verse-bar{position:fixed;inset-inline:0;bottom:0;z-index:50;display:none;gap:.6rem;justify-content:center;align-items:center;flex-wrap:wrap;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));background:rgba(16,13,10,.94);border-top:1px solid rgba(184,157,106,.4);font-family:Tahoma,sans-serif}' +
-    '#verse-bar.show{display:flex}' +
-    '#verse-bar .vb-count{color:#b89d6a;font-size:.85rem}' +
-    '#verse-bar button{font-family:Tahoma,sans-serif;font-size:.85rem;color:#e9dfcc;background:transparent;border:1px solid rgba(184,157,106,.55);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer}' +
-    '#verse-bar button.primary{color:#14110e;background:#c9a45c;border-color:#c9a45c;font-weight:700}';
+  style.textContent = [
+    '.verse-line{position:relative;display:block;cursor:pointer;padding:.06rem 1.5rem .06rem .7rem;',
+    'border-radius:3px;transition:color .35s ease}',
+    '.verse-line::before{content:"";position:absolute;inset:0;border-radius:3px;',
+    'background:linear-gradient(to left,rgba(212,175,55,.20),rgba(212,175,55,.05) 70%,transparent);',
+    'transform:scaleX(0);transform-origin:right center;',
+    'transition:transform .55s cubic-bezier(.19,1,.22,1)}',
+    '.verse-line::after{content:"";position:absolute;inset-inline-start:.45rem;top:50%;width:8px;height:8px;',
+    'background:#d4af37;transform:translateY(-50%) rotate(45deg) scale(0);',
+    'transition:transform .45s cubic-bezier(.34,1.56,.64,1)}',
+    '.verse-line:hover::before{transform:scaleX(.35)}',
+    '.verse-line.sel{color:#f5ecd8}',
+    '.verse-line.sel::before{transform:scaleX(1)}',
+    '.verse-line.sel::after{transform:translateY(-50%) rotate(45deg) scale(1)}',
+    '.verse-line:focus-visible{outline:1px solid rgba(212,175,55,.7);outline-offset:2px}',
+    '#verse-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:.65rem;',
+    'justify-content:center;align-items:center;flex-wrap:wrap;',
+    'padding:.95rem 1rem calc(.95rem + env(safe-area-inset-bottom));',
+    'background:linear-gradient(to top,rgba(10,8,7,.97),rgba(18,14,10,.93));',
+    'backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);',
+    'border-top:1px solid rgba(212,175,55,.45);',
+    'box-shadow:0 -18px 50px rgba(0,0,0,.55);',
+    'font-family:Tajawal,system-ui,sans-serif;',
+    'transform:translateY(115%);opacity:0;pointer-events:none;',
+    'transition:transform .65s cubic-bezier(.19,1,.22,1),opacity .45s ease}',
+    '#verse-bar.show{transform:none;opacity:1;pointer-events:auto}',
+    '#verse-bar .vb-count{color:#e3c476;font-family:Amiri,serif;font-size:1.05rem;min-width:7.5rem;text-align:center}',
+    '#verse-bar .vb-count.pop{animation:vb-pop .5s cubic-bezier(.34,1.56,.64,1)}',
+    '@keyframes vb-pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}',
+    '#verse-bar button{position:relative;overflow:hidden;font-family:Tajawal,system-ui,sans-serif;',
+    'font-size:.87rem;letter-spacing:.03em;color:#e9dfcc;background:transparent;',
+    'border:1px solid rgba(184,157,106,.55);border-radius:2px;padding:.62rem 1.45rem;cursor:pointer;',
+    'transition:border-color .3s,color .3s,transform .3s}',
+    '#verse-bar button:hover,#verse-bar button:focus-visible{border-color:#d4af37;color:#f5ecd8;outline:none;transform:translateY(-1px)}',
+    '#verse-bar button.primary{color:#171208;font-weight:700;border-color:#c9a45c;',
+    'background:linear-gradient(160deg,#e3c476,#c9a45c 55%,#a9823f)}',
+    '#verse-bar button.primary::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;',
+    'background:linear-gradient(105deg,transparent,rgba(255,248,225,.55),transparent);',
+    'transform:skewX(-18deg);transition:left .65s ease}',
+    '#verse-bar button.primary:hover::after{left:115%}',
+    '@media (prefers-reduced-motion:reduce){',
+    '.verse-line,.verse-line::before,.verse-line::after,#verse-bar,#verse-bar button{transition:none!important}',
+    '#verse-bar .vb-count.pop{animation:none}#verse-bar button.primary::after{display:none}}'
+  ].join('');
   document.head.appendChild(style);
 
   /* لفّ كل سطر من مقاطع القصيدة في عنصر قابل للاختيار، دون مساس بالنص */
@@ -37,23 +74,28 @@
 
   var bar = document.createElement('div');
   bar.id = 'verse-bar';
-  bar.innerHTML = '<span class="vb-count"></span>' +
+  bar.innerHTML = '<span class="vb-count" aria-live="polite"></span>' +
     '<button type="button" class="primary" id="vb-card">نزّلها بطاقة</button>' +
     '<button type="button" id="vb-copy">انسخ الأبيات</button>' +
     '<button type="button" id="vb-clear">امسح الاختيار</button>';
   document.body.appendChild(bar);
   var countEl = bar.querySelector('.vb-count');
 
-  function refresh() {
+  function refresh(pop) {
     selected = Array.prototype.slice.call(document.querySelectorAll('.verse-line.sel'));
     countEl.textContent = selected.length === 1 ? 'بيت واحد مختار'
       : selected.length + ' أبيات مختارة';
     bar.classList.toggle('show', selected.length > 0);
+    if (pop && selected.length) {
+      countEl.classList.remove('pop');
+      void countEl.offsetWidth;
+      countEl.classList.add('pop');
+    }
   }
   function toggle(el) {
     el.classList.toggle('sel');
     el.setAttribute('aria-pressed', el.classList.contains('sel') ? 'true' : 'false');
-    refresh();
+    refresh(true);
   }
   document.querySelectorAll('.verse-line').forEach(function (el) {
     el.addEventListener('click', function (e) { e.stopPropagation(); toggle(el); });
@@ -79,7 +121,7 @@
     document.querySelectorAll('.verse-line.sel').forEach(function (el) {
       el.classList.remove('sel'); el.setAttribute('aria-pressed', 'false');
     });
-    refresh();
+    refresh(false);
   });
 
   var hint = document.querySelector('.hint');

@@ -307,3 +307,45 @@ input, textarea { cursor: text !important; }
 .mc-card-btn{font-family:Tahoma,sans-serif;font-size:.78rem;color:var(--gold,#b89d6a);background:transparent;border:1px solid rgba(184,157,106,.45);border-radius:999px;padding:.4rem 1rem;cursor:pointer}
 .mc-card-btn:hover,.mc-card-btn:focus-visible{border-color:var(--gold,#b89d6a);outline:none}
 .mood-card.flash .mc-foot{justify-content:center}
+
+/* ── نظام تنزيل البطاقات: أزرار محررية وحركة خاصة ──
+   زر بزوايا حادة وخط ذهبي ينمو، لمعة عند المرور، وكروت تدخل بتتابع */
+.mc-card-btn,.df-btn{
+  position:relative;overflow:hidden;font-family:'Tajawal',sans-serif;font-size:.82rem;
+  letter-spacing:.05em;color:var(--gold);background:transparent;
+  border:1px solid rgba(184,157,106,.5);border-radius:2px;padding:.55rem 1.5rem;cursor:pointer;
+  transition:color .35s ease,border-color .35s ease,transform .35s cubic-bezier(.19,1,.22,1),box-shadow .35s ease;
+}
+.mc-card-btn::before,.df-btn::before{
+  content:"";position:absolute;inset-inline:0;bottom:0;height:2px;
+  background:linear-gradient(to left,#e3c476,#c9a45c);
+  transform:scaleX(0);transform-origin:right center;
+  transition:transform .55s cubic-bezier(.19,1,.22,1);
+}
+.mc-card-btn::after,.df-btn::after{
+  content:"";position:absolute;top:0;bottom:0;width:40%;left:-55%;
+  background:linear-gradient(105deg,transparent,rgba(227,196,118,.22),transparent);
+  transform:skewX(-18deg);transition:left .65s ease;pointer-events:none;
+}
+.mc-card-btn:hover,.mc-card-btn:focus-visible,.df-btn:hover,.df-btn:focus-visible{
+  color:#f5ecd8;border-color:rgba(212,175,55,.85);outline:none;
+  transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(212,175,55,.12);
+}
+.mc-card-btn:hover::before,.mc-card-btn:focus-visible::before,
+.df-btn:hover::before,.df-btn:focus-visible::before{transform:scaleX(1)}
+.mc-card-btn:hover::after,.df-btn:hover::after{left:115%}
+.mc-card-btn:active,.df-btn:active{transform:translateY(0) scale(.98)}
+.mood-card.flash .mc-foot{justify-content:center}
+/* دخول كروت الاكتشاف بتتابع هادئ عند كل عرض */
+@keyframes ia-card-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.mood-results .mood-card{animation:ia-card-in .85s cubic-bezier(.19,1,.22,1) both}
+.mood-results .mood-card:nth-child(2){animation-delay:.08s}
+.mood-results .mood-card:nth-child(3){animation-delay:.16s}
+.mood-results .mood-card:nth-child(4){animation-delay:.24s}
+.mood-results .mood-card:nth-child(n+5){animation-delay:.32s}
+.daily-flash .df-text{animation:ia-card-in 1s cubic-bezier(.19,1,.22,1) both}
+@media (prefers-reduced-motion:reduce){
+  .mc-card-btn,.df-btn,.mc-card-btn::before,.df-btn::before,.mc-card-btn::after,.df-btn::after{transition:none!important}
+  .mood-results .mood-card,.daily-flash .df-text{animation:none}
+  .mc-card-btn:hover,.df-btn:hover{transform:none}
+}
