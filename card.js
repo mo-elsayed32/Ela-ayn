@@ -1,6 +1,6 @@
 /* «إلى أين؟» — نظام بطاقات المشاركة.
-   كارت محرري داكن/ذهبي: خط الهيرو، إطار مزدوج بزخارف زوايا،
-   ملمس ورقي خفيف، وعلامة «؟» همس في الخلفية. معاينة متحركة قبل التنزيل.
+   صورة الكارت بهويتها الأصلية: خط الهيرو، إطار مزدوج بزوايا ممتدة،
+   كيكر تحت العنوان، توقيع ولوجو. معاينة متحركة قبل التنزيل.
    الأنيميشن: دخول المعاينة، رسم الإطار، لمعة الزر — وكلها تسكن مع تقليل الحركة. */
 (function () {
   'use strict';
@@ -108,113 +108,60 @@
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
 
-    function grain() {
-      var seed = 987654321;
-      function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-      for (var i = 0; i < 5200; i++) {
-        x.fillStyle = rnd() > .5 ? 'rgba(240,230,210,.028)' : 'rgba(0,0,0,.05)';
-        x.fillRect(rnd() * W, rnd() * H, 1.6, 1.6);
-      }
-    }
-    function diamond(cx, cy, r, fill) {
-      x.save(); x.translate(cx, cy); x.rotate(Math.PI / 4);
-      x.fillStyle = fill; x.fillRect(-r, -r, r * 2, r * 2); x.restore();
-    }
     function draw(calligraphy, logo) {
-      /* الخلفية: داكن دافئ بتوهج علوي وملمس ورقي */
-      var g = x.createRadialGradient(W / 2, 150, 40, W / 2, 150, 980);
-      g.addColorStop(0, '#2a2013'); g.addColorStop(.45, '#171310'); g.addColorStop(1, '#0a0807');
+      var g = x.createRadialGradient(W/2, 180, 60, W/2, 180, 900);
+      g.addColorStop(0, '#241c12'); g.addColorStop(.55, '#14110e'); g.addColorStop(1, '#0b0908');
       x.fillStyle = g; x.fillRect(0, 0, W, H);
-      var vg = x.createRadialGradient(W / 2, H / 2, H * .32, W / 2, H / 2, H * .78);
-      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)');
-      x.fillStyle = vg; x.fillRect(0, 0, W, H);
-      grain();
-      /* علامة الاستفهام همسًا في الخلفية */
-      x.save();
-      x.font = '400 760px Amiri, serif'; x.textAlign = 'center';
-      x.fillStyle = 'rgba(212,175,55,.045)';
-      x.fillText('؟', W * .78, H * .72);
-      x.restore();
-
-      /* الإطار المزدوج بزخارف الزوايا */
-      x.strokeStyle = 'rgba(201,164,92,.62)'; x.lineWidth = 2;
-      x.strokeRect(46, 46, W - 92, H - 92);
-      x.strokeStyle = 'rgba(201,164,92,.24)'; x.lineWidth = 1;
-      x.strokeRect(62, 62, W - 124, H - 124);
-      [[46, 46, 1, 1], [W - 46, 46, -1, 1], [46, H - 46, 1, -1], [W - 46, H - 46, -1, -1]]
-        .forEach(function (k) {
-          x.strokeStyle = 'rgba(227,196,118,.95)'; x.lineWidth = 3.5;
-          x.beginPath();
-          x.moveTo(k[0] + 72 * k[2], k[1]); x.lineTo(k[0], k[1]); x.lineTo(k[0], k[1] + 72 * k[3]);
-          x.stroke();
-          diamond(k[0] + 96 * k[2], k[1], 5, 'rgba(227,196,118,.9)');
-          diamond(k[0], k[1] + 96 * k[3], 5, 'rgba(227,196,118,.9)');
-        });
-
+      x.strokeStyle = 'rgba(184,157,106,.5)'; x.lineWidth = 2;
+      x.strokeRect(44, 44, W - 88, H - 88);
+      x.strokeStyle = 'rgba(184,157,106,.22)'; x.lineWidth = 1;
+      x.strokeRect(58, 58, W - 116, H - 116);
+      x.strokeStyle = 'rgba(212,175,55,.85)'; x.lineWidth = 3;
+      [[44,44,1,1],[W-44,44,-1,1],[44,H-44,1,-1],[W-44,H-44,-1,-1]].forEach(function (k) {
+        x.beginPath();
+        x.moveTo(k[0] + 54 * k[2], k[1]); x.lineTo(k[0], k[1]); x.lineTo(k[0], k[1] + 54 * k[3]);
+        x.stroke();
+      });
       x.textAlign = 'center'; x.direction = 'rtl';
-      /* خط الهيرو بتوهج ذهبي خفيف */
       if (calligraphy) {
-        var cw = 400, ch = cw * calligraphy.height / calligraphy.width;
-        x.save();
-        x.shadowColor = 'rgba(212,175,55,.45)'; x.shadowBlur = 34;
-        x.globalCompositeOperation = 'screen';
-        x.drawImage(calligraphy, (W - cw) / 2, 92, cw, ch);
-        x.restore();
+        var cw = 430, ch = cw * calligraphy.height / calligraphy.width;
+        x.save(); x.globalCompositeOperation = 'screen';
+        x.drawImage(calligraphy, (W - cw) / 2, 96, cw, ch); x.restore();
       } else {
-        x.fillStyle = '#c9a45c'; x.font = '700 56px Amiri, serif';
-        x.fillText('إلى أين؟', W / 2, 196);
+        x.fillStyle = '#c9a45c'; x.font = '700 54px Amiri, serif';
+        x.fillText('إلى أين؟', W/2, 190);
       }
+      var ly = 372;
+      x.strokeStyle = 'rgba(184,157,106,.45)'; x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(330, ly); x.lineTo(505, ly);
+      x.moveTo(575, ly); x.lineTo(750, ly); x.stroke();
+      x.save(); x.translate(W/2, ly); x.rotate(Math.PI/4);
+      x.fillStyle = '#c9a45c'; x.fillRect(-7, -7, 14, 14); x.restore();
 
-      /* كيكر وفاصل مزخرف */
-      var kicker = opts.title ? 'من «' + opts.title + '»' : 'ومضة من الطريق';
-      x.fillStyle = 'rgba(227,196,118,.92)';
-      x.font = '400 33px Amiri, serif';
-      x.fillText(kicker, W / 2, 356);
-      var ly = 392;
-      var lg = x.createLinearGradient(250, 0, W - 250, 0);
-      lg.addColorStop(0, 'rgba(201,164,92,0)');
-      lg.addColorStop(.5, 'rgba(201,164,92,.75)');
-      lg.addColorStop(1, 'rgba(201,164,92,0)');
-      x.strokeStyle = lg; x.lineWidth = 1.5;
-      x.beginPath(); x.moveTo(250, ly); x.lineTo(W / 2 - 26, ly);
-      x.moveTo(W / 2 + 26, ly); x.lineTo(W - 250, ly); x.stroke();
-      diamond(W / 2, ly, 8, '#d4af37');
-      diamond(W / 2 - 44, ly, 4, 'rgba(212,175,55,.65)');
-      diamond(W / 2 + 44, ly, 4, 'rgba(212,175,55,.65)');
-
-      /* النص: حجم يتكيّف، ومسافة أسطر مريحة للعين العربية */
-      var top = 452, bottom = H - 316, avail = bottom - top;
-      var size = lines.length <= 2 ? 72 : 64, wrapped = [];
+      /* النص: حجم يتكيّف مع عدد الأسطر وطولها، ويلتف عند الحاجة */
+      var top = 470, bottom = H - 300, avail = bottom - top;
+      var size = 64, wrapped = [];
       while (size >= 30) {
         x.font = '400 ' + size + 'px Amiri, serif';
         wrapped = [];
-        lines.forEach(function (l) { wrapped = wrapped.concat(wrap(x, l, W - 300)); });
-        if (wrapped.length * size * 2.02 <= avail) break;
+        lines.forEach(function (l) { wrapped = wrapped.concat(wrap(x, l, W - 260)); });
+        if (wrapped.length * size * 1.9 <= avail) break;
         size -= 4;
       }
       x.font = '400 ' + size + 'px Amiri, serif';
-      var lh = size * 2.02;
-      var y = top + (avail - (wrapped.length - 1) * lh) / 2 + size * .34;
-      x.save();
-      x.shadowColor = 'rgba(0,0,0,.65)'; x.shadowBlur = 18; x.shadowOffsetY = 3;
-      wrapped.forEach(function (line, i) {
-        x.fillStyle = i === 0 && wrapped.length > 1 ? '#f5ecd8' : '#eee2cb';
-        x.fillText(line, W / 2, y); y += lh;
-      });
-      x.restore();
+      var lh = size * 1.9;
+      var y = top + (avail - (wrapped.length - 1) * lh) / 2 + size * .35;
+      x.fillStyle = '#f0e6d2';
+      wrapped.forEach(function (line) { x.fillText(line, W/2, y); y += lh; });
 
-      /* التوقيع */
-      var fy = H - 268;
-      x.strokeStyle = lg; x.lineWidth = 1;
-      x.beginPath(); x.moveTo(360, fy); x.lineTo(W - 360, fy); x.stroke();
-      diamond(W / 2, fy, 5, 'rgba(212,175,55,.8)');
-      if (logo) x.drawImage(logo, W / 2 - 31, fy + 26, 62, 62);
-      x.fillStyle = '#e3c476'; x.font = '700 42px Amiri, serif';
-      x.fillText('محمد السيد', W / 2, fy + 146);
-      x.fillStyle = 'rgba(233,223,204,.5)';
-      x.font = '400 25px Tajawal, Cairo, sans-serif'; x.direction = 'ltr';
-      x.fillText('mo-elsayed32.github.io/Ela-ayn', W / 2, fy + 192);
-
+      x.fillStyle = 'rgba(201,164,92,.9)'; x.font = '400 34px Amiri, serif';
+      x.fillText(opts.title ? 'من «' + opts.title + '»' : 'ومضة من الطريق', W/2, 428);
+      if (logo) x.drawImage(logo, W/2 - 34, H - 252, 68, 68);
+      x.fillStyle = '#c9a45c'; x.font = '700 40px Amiri, serif';
+      x.fillText('محمد السيد', W/2, H - 138);
+      x.fillStyle = 'rgba(233,223,204,.55)'; x.font = '400 27px Cairo, sans-serif';
+      x.direction = 'ltr';
+      x.fillText('mo-elsayed32.github.io/Ela-ayn', W/2, H - 92);
       showPreview(c.toDataURL('image/png'), opts.filename || 'ila-ayn-card.png');
     }
 
