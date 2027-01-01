@@ -23,6 +23,8 @@
     '.verse-line.sel::before{transform:scaleX(1)}',
     '.verse-line.sel::after{transform:translateY(-50%) rotate(45deg) scale(1)}',
     '.verse-line:focus-visible{outline:1px solid rgba(212,175,55,.7);outline-offset:2px}',
+    'body.reveal-on .verse-line{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .9s ease,transform 1s cubic-bezier(.19,1,.22,1),filter .9s ease,color .35s ease;transition-delay:var(--rd,0s)}',
+    'body.reveal-on .verse-line.in{opacity:1;transform:none;filter:blur(0)}',
     '#verse-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:.65rem;',
     'justify-content:center;align-items:center;flex-wrap:wrap;',
     'padding:.95rem 1rem calc(.95rem + env(safe-area-inset-bottom));',
@@ -44,10 +46,13 @@
     '#verse-bar button:hover,#verse-bar button:focus-visible{border-color:#d4af37;color:#f5ecd8;outline:none;transform:translateY(-1px)}',
     '#verse-bar button.primary{color:#171208;font-weight:700;border-color:#c9a45c;',
     'background:linear-gradient(160deg,#e3c476,#c9a45c 55%,#a9823f)}',
-    '#verse-bar button.primary::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;',
+    /* اللمعة داخل طبقة مقصوصة بدائرة الزر نفسها، حتى لا تهرب فوق جيرانها
+       (الزر overflow:visible من أجل التسمية، فالقصّ على الطبقة الداخلية) */
+    '#verse-bar .ia-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}',
+    '#verse-bar .ia-shine{position:absolute;top:0;bottom:0;width:45%;left:-60%;',
     'background:linear-gradient(105deg,transparent,rgba(255,248,225,.55),transparent);',
     'transform:skewX(-18deg);transition:left .65s ease}',
-    '#verse-bar button.primary:hover::after{left:115%}',
+    '#verse-bar button.primary:hover .ia-shine,#verse-bar button.primary:focus-visible .ia-shine{left:115%}',
 
     '#verse-bar button.ia-dl{position:relative;overflow:visible;width:48px;height:48px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}',
     '#verse-bar button.ia-dl svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
@@ -56,7 +61,8 @@
     '#verse-bar button.ia-dl:hover .ia-tip,#verse-bar button.ia-dl:focus-visible .ia-tip{opacity:1;transform:translate(-50%,0) scale(1)}',
     '@media (prefers-reduced-motion:reduce){',
     '.verse-line,.verse-line::before,.verse-line::after,#verse-bar,#verse-bar button{transition:none!important}',
-    '#verse-bar .vb-count.pop{animation:none}#verse-bar button.primary::after{display:none}#verse-bar .ia-tip{transition:none}}'
+    'body.reveal-on .verse-line{opacity:1;transform:none;filter:none;transition:none}',
+    '#verse-bar .vb-count.pop{animation:none}#verse-bar .ia-shine{display:none}#verse-bar .ia-tip{transition:none}}'
   ].join('');
   document.head.appendChild(style);
 
@@ -78,10 +84,27 @@
     });
   });
 
+  /* ظهور الأبيات بيت بيت مع الاسكرول، بتتابع هادئ داخل كل مقطع */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.body.classList.add('reveal-on');
+    document.querySelectorAll('main > p:not([class])').forEach(function (p) {
+      p.querySelectorAll('.verse-line').forEach(function (el, i) {
+        el.style.setProperty('--rd', (i * 0.14) + 's');
+      });
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.verse-line').forEach(function (el) { io.observe(el); });
+  }
+
   var bar = document.createElement('div');
   bar.id = 'verse-bar';
   bar.innerHTML = '<span class="vb-count" aria-live="polite"></span>' +
-    '<button type="button" class="primary ia-dl" id="vb-card" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>' +
+    '<button type="button" class="primary ia-dl" id="vb-card" aria-label="نزّلها بطاقة"><span class="ia-clip" aria-hidden="true"><span class="ia-shine"></span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>' +
     '<button type="button" id="vb-copy">انسخ الأبيات</button>' +
     '<button type="button" id="vb-clear">امسح الاختيار</button>';
   document.body.appendChild(bar);
@@ -112,7 +135,7 @@
   document.getElementById('vb-card').addEventListener('click', function () {
     if (window.IlaAynCard) {
       window.IlaAynCard(selected.map(function (el) { return el.textContent; }),
-        { title: title.trim(), filename: 'ila-ayn-abyat.png' });
+        { title: title.trim(), filename: 'ila-ayn-abyat.png', verseCount: selected.length });
     }
   });
   document.getElementById('vb-copy').addEventListener('click', function () {
