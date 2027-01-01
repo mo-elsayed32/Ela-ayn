@@ -114,14 +114,22 @@
       x.fillStyle = g; x.fillRect(0, 0, W, H);
       /* لمسة خلفية محسوبة: لوحة القصيدة بشفافية، أو «؟» همس للومضة */
       if (plate) {
-        var sc = Math.max(W / plate.width, H / plate.height);
+        /* معاملة خاصة لكل قصيدة: بؤرة اللوحة وشفافيتها وتظليلها */
+        var TREAT = {
+          'مولود في الطين':          { fx: .50, fy: .20, alpha: .20, shade: .58 },
+          'لا حياء لمن تنادي':        { fx: .50, fy: .26, alpha: .17, shade: .64 },
+          'تلك قضية، ولسا العهد حي':  { fx: .30, fy: .44, alpha: .19, shade: .60 },
+          'سجن العيون':               { fx: .42, fy: .32, alpha: .15, shade: .66 }
+        };
+        var tr = TREAT[opts.title] || { fx: .5, fy: .35, alpha: .16, shade: .62 };
+        var sc = Math.max(W / plate.width, H / plate.height) * 1.08;
         var pw = plate.width * sc, ph = plate.height * sc;
-        x.save(); x.globalAlpha = .16;
-        x.drawImage(plate, (W - pw) / 2, (H - ph) / 2, pw, ph);
+        x.save(); x.globalAlpha = tr.alpha;
+        x.drawImage(plate, (W - pw) * tr.fx, (H - ph) * tr.fy, pw, ph);
         x.restore();
-        var shade = x.createRadialGradient(W/2, H/2, H * .18, W/2, H/2, H * .72);
-        shade.addColorStop(0, 'rgba(11,9,8,.62)');
-        shade.addColorStop(1, 'rgba(11,9,8,.88)');
+        var shade = x.createRadialGradient(W/2, H/2, H * .16, W/2, H/2, H * .74);
+        shade.addColorStop(0, 'rgba(11,9,8,' + tr.shade + ')');
+        shade.addColorStop(1, 'rgba(11,9,8,.90)');
         x.fillStyle = shade; x.fillRect(0, 0, W, H);
       } else {
         x.save();
