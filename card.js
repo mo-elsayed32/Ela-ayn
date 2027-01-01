@@ -3,7 +3,7 @@
    مختومة، «الهمس» فراغ وعلامة، «المخطوطة» هوامش ومسطرة، «البيت الواحد».
    معاينة بمصغّرات ومقاسات (بوست/ستوري/مربع) ومشاركة ونسخ وتنزيل،
    والحركة تسكن مع تقليل الحركة. التكملة بلون سكّري مكسور للأبيض.
-   «البيت الواحد» لبيت واحد حرفيًا أو ومضة صغيرة فقط. */
+   «البيت الواحد» لبيت واحد حرفيًا من قصيدة فقط، لا للومضات. */
 (function () {
   'use strict';
   var base = document.currentScript && document.currentScript.src
@@ -103,8 +103,8 @@
   function showPreview(render, thumb, filenameBase, comps) {
     comps = comps && comps.length ? comps : COMPS;
     var saved = prefs();
-    /* لو آخر اختيار كان «البيت الواحد» والنص أطول من حدّه، نرجع للأصلي
-       في هذه المعاينة فقط، ونحتفظ بالتفضيل لما ييجي بيت/ومضة صغيرة. */
+    /* لو آخر اختيار كان «البيت الواحد» والتكوين غير متاح للنص الحالي،
+       نرجع للأصلي في هذه المعاينة فقط، ونحتفظ بالتفضيل لبيت واحد. */
     var forcedFallback = saved.comp === 'verse' &&
       !comps.some(function (c) { return c.id === 'verse'; });
     var current = comps.some(function (c) { return c.id === saved.comp; }) ? saved.comp : 'ilaayn';
@@ -281,16 +281,11 @@
     if (!lines.length) return;
     var splitAt = (typeof opts.splitAt === 'number' && opts.splitAt > 0 && opts.splitAt < lines.length)
       ? opts.splitAt : lines.length;
-    /* «البيت الواحد» حرفيًا: بيت واحد من قصيدة (verseCount من موضع
-       الاختيار؛ بيت الاكتشاف شطران)، أو ومضة صغيرة: حتى ٤ أسطر
-       و١٢٠ حرفًا و٢٠ كلمة — وده يشمل أغلب الومضات، ويستبعد الطويلة
-       والموسّعة بتكملتها. غير كده التكوين يختفي من المعاينة أصلًا. */
+    /* «البيت الواحد» حرفيًا: بيت واحد من قصيدة فقط (verseCount من موضع
+       الاختيار؛ بيت الاكتشاف شطران ويُحسب بيتًا واحدًا). الومضات كلها
+       مستبعدة مهما صغرت، وغير كده التكوين يختفي من المعاينة أصلًا. */
     function verseCompAllowed() {
-      if (typeof opts.verseCount === 'number') return opts.verseCount === 1;
-      if (opts.title) return lines.length <= 2;
-      var text = lines.join(' ');
-      return lines.length <= 4 && text.length <= 120 &&
-        text.split(/\s+/).filter(Boolean).length <= 20;
+      return opts.verseCount === 1;
     }
     function availableComps() {
       return verseCompAllowed() ? COMPS
