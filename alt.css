@@ -508,3 +508,44 @@ input, textarea { cursor: text !important; }
   border-color:rgba(198,160,84,.9);background:rgba(198,160,84,.08);outline:none;
 }
 @media (prefers-reduced-motion:reduce){.replay-intro{transition:none}}
+
+/* ── كروت القصائد نهاريًا: ورق دافئ ولوحة مطبوعة باهتة ──
+   لا تظليل داكن فوق الكريمي؛ حجاب كريمي يحمي النص واللوحة همس سيبيا */
+[data-theme="light"] .mood-card.poem-line{
+  background:linear-gradient(160deg,#fdf9ef,#f7eedb);
+  border:1px solid rgba(154,116,44,.38);
+  box-shadow:inset 0 0 0 5px rgba(253,249,239,.65),inset 0 0 0 6px rgba(154,116,44,.22),0 16px 36px rgba(96,68,24,.14);
+}
+[data-theme="light"] .mood-card.poem-line::after{
+  opacity:.4;filter:sepia(.38) saturate(.68) brightness(1.16) contrast(.96);
+}
+[data-theme="light"] .mood-card.poem-line:hover::after{opacity:.48}
+[data-theme="light"] .mood-card.poem-line::before{
+  opacity:1;
+  background:linear-gradient(to top,rgba(251,246,234,.97) 16%,rgba(251,246,234,.82) 50%,rgba(251,246,234,.28) 82%,rgba(251,246,234,.12));
+}
+[data-theme="light"] .mood-card.poem-teen::before{
+  background:linear-gradient(to top,rgba(250,243,228,.97) 16%,rgba(250,243,228,.8) 52%,rgba(238,214,178,.25) 85%),
+             radial-gradient(ellipse 80% 55% at 50% 108%,rgba(176,132,62,.2),transparent 70%);
+}
+[data-theme="light"] .mood-card.poem-lahyaa::before{
+  background:linear-gradient(to top,rgba(248,244,233,.97) 16%,rgba(248,244,233,.82) 52%,rgba(226,224,210,.3) 85%),
+             linear-gradient(to left,rgba(248,244,233,.55),transparent 36%,transparent 64%,rgba(248,244,233,.55));
+}
+[data-theme="light"] .mood-card.poem-qadiya::before{
+  background:linear-gradient(to top,rgba(251,245,230,.97) 16%,rgba(251,245,230,.8) 52%,rgba(240,220,184,.25) 85%),
+             radial-gradient(ellipse 62% 70% at 12% 42%,rgba(198,150,74,.18),transparent 72%);
+}
+[data-theme="light"] .mood-card.poem-sejn::before{
+  background:linear-gradient(to top,rgba(249,243,232,.97) 16%,rgba(249,243,232,.84) 52%,rgba(232,216,196,.3) 85%),
+             radial-gradient(ellipse 55% 42% at 52% -6%,rgba(224,178,96,.2),transparent 70%);
+}
+[data-theme="light"] .mood-card.poem-line .mc-lines{color:#241708;text-shadow:none}
+[data-theme="light"] .mood-card.poem-line .mc-kicker,
+[data-theme="light"] .mood-card.poem-line .mc-attr{color:#7a5510}
+[data-theme="light"] .mood-card.poem-line .mc-rule{background:linear-gradient(to left,rgba(122,85,16,.5),transparent)}
+[data-theme="light"] .mood-card.v3.poem-line .mc-rule{background:linear-gradient(to right,rgba(122,85,16,.5),transparent)}
+[data-theme="light"] .mood-card.poem-line .mc-foot{border-top-color:rgba(122,85,16,.28)}
+[data-theme="light"] .mood-card.poem-line .mc-index{-webkit-text-stroke-color:rgba(122,85,16,.3)}
+[data-theme="light"] .mood-card.poem-line .mc-go{border-color:rgba(122,85,16,.55);color:#7a5510}
+[data-theme="light"] .mood-card.poem-line .mc-go:hover{background:#7a5510;color:#fdf9ef}
