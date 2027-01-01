@@ -386,3 +386,60 @@ input, textarea { cursor: text !important; }
   .ia-dl:hover,.ia-dl:focus-visible{transform:none}
   .ia-dl:hover svg,.ia-dl:focus-visible svg{transform:none}
 }
+
+/* ومضة لها تكملة: شارة هادئة وتوسيع في المكان نفسه */
+.mc-cont-badge{
+  font-family:'Tajawal',sans-serif;font-size:.68rem;letter-spacing:.14em;
+  color:var(--gold);border:1px solid rgba(212,175,55,.45);border-radius:999px;
+  padding:.18rem .65rem;white-space:nowrap;
+}
+.mood-card.has-continuation .mc-foot-cont{
+  display:flex;align-items:center;justify-content:center;gap:1.1rem;margin-top:.4rem;
+}
+.mc-expand{
+  display:inline-flex;align-items:center;gap:.45rem;background:transparent;border:none;
+  font-family:'Tajawal',sans-serif;font-size:.85rem;letter-spacing:.04em;
+  color:var(--gold);cursor:pointer;padding:.55rem .2rem;position:relative;
+}
+.mc-expand::after{
+  content:"";position:absolute;inset-inline:0;bottom:.35rem;height:1px;
+  background:linear-gradient(to left,transparent,rgba(212,175,55,.75),transparent);
+  transform:scaleX(.35);opacity:.55;
+  transition:transform .55s cubic-bezier(.19,1,.22,1),opacity .4s ease;
+}
+.mc-expand svg{
+  width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .55s cubic-bezier(.19,1,.22,1);
+}
+.mc-expand:hover,.mc-expand:focus-visible{color:#f5ecd8;outline:none}
+.mc-expand:hover::after,.mc-expand:focus-visible::after{transform:scaleX(1);opacity:1}
+.has-continuation.is-open .mc-expand svg{transform:rotate(180deg)}
+.mc-continuation{
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows .75s cubic-bezier(.19,1,.22,1),opacity .55s ease;
+}
+.mc-cont-inner{overflow:hidden;min-height:0}
+.has-continuation.is-open .mc-continuation{grid-template-rows:1fr;opacity:1}
+.mc-cont-rule{display:flex;justify-content:center;margin:.9rem 0 1.1rem}
+.mc-cont-rule i{
+  width:7px;height:7px;background:var(--gold);transform:rotate(45deg) scale(0);
+  transition:transform .6s cubic-bezier(.19,1,.22,1) .15s;
+}
+.has-continuation.is-open .mc-cont-rule i{transform:rotate(45deg) scale(1)}
+.mc-cont-inner p{
+  font-family:'Amiri',serif;font-size:clamp(1.05rem,2.3vw,1.28rem);
+  line-height:2.15;color:var(--text2);margin:0 0 .35rem;text-align:center;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .6s ease,transform .7s cubic-bezier(.19,1,.22,1);
+}
+.has-continuation.is-open .mc-cont-inner p{opacity:1;transform:none}
+.has-continuation.is-open .mc-cont-inner p:nth-of-type(1){transition-delay:.12s}
+.has-continuation.is-open .mc-cont-inner p:nth-of-type(2){transition-delay:.2s}
+.has-continuation.is-open .mc-cont-inner p:nth-of-type(3){transition-delay:.28s}
+.has-continuation.is-open .mc-cont-inner p:nth-of-type(4){transition-delay:.36s}
+.has-continuation.is-open .mc-cont-inner p:nth-of-type(5){transition-delay:.44s}
+@media (prefers-reduced-motion:reduce){
+  .mc-continuation,.mc-cont-inner p,.mc-expand svg,.mc-expand::after,.mc-cont-rule i{transition:none!important}
+  .mc-cont-inner p{opacity:1;transform:none}
+}
