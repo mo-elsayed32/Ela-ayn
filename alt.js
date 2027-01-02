@@ -170,7 +170,10 @@
   if (dailyEl && flashes.length) {
     var now = new Date();
     var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-    dailyLines = flashes[dayNum % flashes.length];
+    /* ومضة الجمعة ١ يناير ٢٠٢٧ مثبّتة ليومها وليلتها (آخر ومضة في المخزون) */
+    var pinned = { '2027-0-1': true, '2027-0-2': true };
+    var dateKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+    dailyLines = pinned[dateKey] ? flashes[flashes.length - 1] : flashes[dayNum % flashes.length];
     dailyEl.innerHTML = dailyLines.map(esc).join('<br>');
   }
 
