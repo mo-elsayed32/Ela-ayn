@@ -1168,7 +1168,20 @@ function onEnvelopeClick(idx) {
   }, 950);
 }
 
+let envCurrentItem = null;
+function downloadEnvCard() {
+  const item = envCurrentItem;
+  if (!item || !window.IlaAynCard) return;
+  if (item.type === 'poem') {
+    window.IlaAynCard(item.excerpt, { title: item.title, filename: 'ila-ayn-' + item.page + '.png' });
+  } else {
+    window.IlaAynCard(item.lines, { filename: 'ila-ayn-wamda.png' });
+  }
+}
+const ENV_DL_BTN = '<button type="button" class="ia-dl" onclick="downloadEnvCard()" aria-label="نزّلها بطاقة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/></svg><span class="ia-tip" aria-hidden="true">نزّلها بطاقة</span></button>';
+
 function showEnvContent(item) {
+  envCurrentItem = item;
   const label      = document.getElementById('env-type-label');
   const body       = document.getElementById('env-body');
   const actions    = document.getElementById('env-actions');
@@ -1180,11 +1193,12 @@ function showEnvContent(item) {
       '<div class="env-excerpt">' + item.excerpt.map(function(l){ return '<span>'+l+'</span>'; }).join('') + '</div>';
     actions.innerHTML =
       '<button class="env-btn-read" onclick="closeEnvScreen();goTo(\'' + item.page + '\')"><span>اقرأ القصيدة كاملاً</span></button>' +
+      ENV_DL_BTN +
       '<button class="env-btn-again" onclick="onEnvAgain()">اكتشف نصًّا آخر ↩</button>';
   } else {
     label.textContent = 'من الطريق';
     body.innerHTML = '<div class="env-flash-text">' + item.lines.map(function(l,i){ return i===0?l:'<em>'+l+'</em>'; }).join('<br>') + '</div>';
-    actions.innerHTML = '<span></span><button class="env-btn-again" onclick="onEnvAgain()">اكتشف نصًّا آخر ↩</button>';
+    actions.innerHTML = ENV_DL_BTN + '<button class="env-btn-again" onclick="onEnvAgain()">اكتشف نصًّا آخر ↩</button>';
   }
   envContent.classList.add('show');
   envContent.setAttribute('aria-hidden', 'false');
